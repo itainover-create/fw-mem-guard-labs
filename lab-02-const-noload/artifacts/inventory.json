@@ -1,0 +1,62 @@
+{
+  "target": "STM32F407VGT6",
+  "tools": {
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "arm-none-eabi-ld": "GNU ld (2.44-3+23+b1) 2.44",
+    "bloaty": "Bloaty McBloatface 1.1",
+    "node": "v24.22.3"
+  },
+  "linked_libraries": [],
+  "builds": {
+    "baseline": {
+      "normal_link_exit": 0,
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "table.o",
+        "linker stubs"
+      ],
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        8316 B         1 MB      0.79%\n            SRAM:           8 B       128 KB      0.01%\n             CCM:           0 B        64 KB      0.00%\n"
+    },
+    "regression": {
+      "normal_link_exit": 0,
+      "assert_exit": 1,
+      "linked_inputs": [
+        "startup.o",
+        "table.o",
+        "linker stubs"
+      ],
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        8316 B         1 MB      0.79%\n            SRAM:        8200 B       128 KB      6.26%\n             CCM:           0 B        64 KB      0.00%\n"
+    },
+    "fixed": {
+      "normal_link_exit": 0,
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "table.o",
+        "linker stubs"
+      ],
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        8316 B         1 MB      0.79%\n            SRAM:           8 B       128 KB      0.01%\n             CCM:           0 B        64 KB      0.00%\n"
+    },
+    "zero-load": {
+      "normal_link_exit": 0,
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "table.o",
+        "linker stubs"
+      ],
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:       12412 B         1 MB      1.18%\n            SRAM:           8 B       128 KB      0.01%\n             CCM:          4 KB        64 KB      6.25%\n"
+    },
+    "zero-noload": {
+      "normal_link_exit": 0,
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "table.o",
+        "linker stubs"
+      ],
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        8316 B         1 MB      0.79%\n            SRAM:           8 B       128 KB      0.01%\n             CCM:          4 KB        64 KB      6.25%\n"
+    }
+  }
+}

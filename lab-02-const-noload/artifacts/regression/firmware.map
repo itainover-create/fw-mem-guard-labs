@@ -1,0 +1,100 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 startup.o
+ .data          0x00000000        0x0 startup.o
+ .bss           0x00000000        0x0 startup.o
+ .text          0x00000000        0x0 table.o
+ .data          0x00000000        0x0 table.o
+ .bss           0x00000000        0x0 table.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00100000         xr
+SRAM             0x20000000         0x00020000         rw
+CCM              0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.vectors        0x08000000        0x8
+ *(.vectors)
+ .vectors       0x08000000        0x8 startup.o
+                0x08000000                vectors
+
+.text           0x08000008       0x70
+ *(.text*)
+ .text.Reset_Handler
+                0x08000008       0x70 startup.o
+                0x08000008                Reset_Handler
+                0x08000078                        . = ALIGN (0x4)
+
+.glue_7         0x08000078        0x0
+ .glue_7        0x08000078        0x0 linker stubs
+
+.glue_7t        0x08000078        0x0
+ .glue_7t       0x08000078        0x0 linker stubs
+
+.vfp11_veneer   0x08000078        0x0
+ .vfp11_veneer  0x08000078        0x0 linker stubs
+
+.v4_bx          0x08000078        0x0
+ .v4_bx         0x08000078        0x0 linker stubs
+
+.iplt           0x08000078        0x0
+ .iplt          0x08000078        0x0 startup.o
+
+.rel.dyn        0x08000078        0x0
+ .rel.iplt      0x08000078        0x0 startup.o
+
+.rodata
+ *(.rodata.lookup_table)
+ *(.rodata*)
+
+.data           0x20000000     0x2004 load address 0x08000078
+                0x20000000                        __data_start = .
+ *(.data.lookup_table)
+ .data.lookup_table
+                0x20000000     0x2000 table.o
+                0x20000000                lookup_table
+ *(.data*)
+ .data.adc_code
+                0x20002000        0x4 startup.o
+                0x20002004                        __data_end = .
+                0x08000078                        __data_load = LOADADDR (.data)
+
+.igot.plt       0x20002004        0x0 load address 0x0800207c
+ .igot.plt      0x20002004        0x0 startup.o
+
+.bss            0x20002004        0x4 load address 0x0800207c
+                0x20002004                        __bss_start = .
+ *(.bss*)
+ .bss.millivolts
+                0x20002004        0x4 startup.o
+ *(COMMON)
+                0x20002008                        __bss_end = .
+
+.ccm_image      0x10000000        0x0 load address 0x0800207c
+                0x10000000                        __ccm_start = .
+ *(.ccm.input)
+                0x10000000                        __ccm_end = .
+                0x20020000                        __stack_top = (ORIGIN (SRAM) + LENGTH (SRAM))
+
+/DISCARD/
+ *(.comment)
+ *(.note*)
+ *(.ARM.exidx*)
+ *(.ARM.extab*)
+LOAD startup.o
+LOAD table.o
+OUTPUT(firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e startup.o
+ .ARM.attributes
+                0x0000002e       0x2e table.o

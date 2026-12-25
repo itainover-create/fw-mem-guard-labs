@@ -5,6 +5,7 @@ These exercises use the same STM32F407VGT6 memory map (1 MiB Flash, 128 KiB ordi
 | Start here | The review question | What to open first |
 |---|---|---|
 | [1 · Bank budget](docs/01-bank-budget.md) | The image links. Did a recording buffer spend memory reserved for fast acquisition? | Lab 01's baseline and regression MAP/ELF, then compare.fwmg.json |
+| [2 · const and the load image](docs/02-const-load-image.md) | Can the size total stay unchanged while a module exceeds its SRAM allowance? | Lab 02's baseline and regression, then the separate zero-load and zero-noload pair |
 
 In a review, keep the baseline fixed while comparing the regression and the proposed fix. Start each lab by predicting the bank, the direction of change and the policy decision. Make a note of the first thing the MAP can prove that the default size total cannot. An intentional policy breach returns CLI exit 2; that is not a tool crash.
 

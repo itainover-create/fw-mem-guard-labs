@@ -28,5 +28,42 @@
       ],
       "archives": {}
     }
+  },
+  "lab-02-const-noload": {
+    "baseline/firmware.map": {
+      "objects": [
+        "startup.o",
+        "table.o"
+      ],
+      "archives": {}
+    },
+    "fixed/firmware.map": {
+      "objects": [
+        "startup.o",
+        "table.o"
+      ],
+      "archives": {}
+    },
+    "regression/firmware.map": {
+      "objects": [
+        "startup.o",
+        "table.o"
+      ],
+      "archives": {}
+    },
+    "zero-load/firmware.map": {
+      "objects": [
+        "startup.o",
+        "table.o"
+      ],
+      "archives": {}
+    },
+    "zero-noload/firmware.map": {
+      "objects": [
+        "startup.o",
+        "table.o"
+      ],
+      "archives": {}
+    }
   }
 }

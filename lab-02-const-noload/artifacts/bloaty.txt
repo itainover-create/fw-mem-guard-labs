@@ -1,0 +1,26 @@
+$ bloaty -d sections,symbols -n 0 regression/firmware.elf -- baseline/firmware.elf
+    FILE SIZE        VM SIZE    
+ --------------  -------------- 
+ +19e3% +8.00Ki +20e4% +8.00Ki    .data
+    [NEW] +8.04Ki  [NEW] +8.00Ki    lookup_table
+   -90.9%     -40  [ = ]       0    adc_code
+  -6.8%      -8  [ = ]       0    .shstrtab
+  -3.3%     -16  [ = ]       0    .symtab
+     +50%     +16  [ = ]       0    lookup_table
+    -6.7%     -16  [ = ]       0    [section .symtab]
+   -33.3%     -16  [ = ]       0    adc_code
+  [DEL] -8.04Ki  [DEL] -8.00Ki    .rodata
+    [DEL] -8.04Ki  [DEL] -8.00Ki    lookup_table
+  -0.4%     -64  [ = ]       0    TOTAL
+
+$ bloaty -d sections,symbols -n 0 zero-noload/firmware.elf -- zero-load/firmware.elf
+    FILE SIZE        VM SIZE    
+ --------------  -------------- 
+  [ = ]       0  [NEW] +4.00Ki    .ccm_zero
+    [ = ]       0  [NEW] +4.00Ki    ccm_history
+  +3.1%      +8  [ = ]       0    [ELF Headers]
+  -0.8%      -1  [ = ]       0    .shstrtab
+ -33.9% -3.96Ki  [ = ]       0    [Unmapped]
+  [DEL] -4.04Ki  [DEL] -4.00Ki    .ccm_image
+    [DEL] -4.04Ki  [DEL] -4.00Ki    ccm_history
+ -31.7% -8.00Ki  [ = ]       0    TOTAL

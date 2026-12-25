@@ -36,6 +36,51 @@
       "elf": "984d8a0b8991c8baebb0a58207fc43d5e4f39f5f4c06d283a7d8b72d82f75edb",
       "map": "405bd50237cd9b226f5ee00e4735c0b241338185660da87a34fb614cf07cb9db",
       "report": "b424f72d8aceeb6ebfa481b367c17970054f6bbf06441aab172e191f2207cd4e"
+    },
+    {
+      "lab": "lab-02-const-noload",
+      "case": "baseline",
+      "project": "projects/saved/baseline.fwmg.json",
+      "exit": 0,
+      "elf": "0576f65e7e84234c7bd2e81700cfb5546921848b5d0855c067c09abd4ea138ac",
+      "map": "2ba868330653c51dce9758e2d66c5f02830abd2b2a5bf413926e3a38cf4418b8",
+      "report": "f5e4ddc1acb065d64cd9b06e32f3a3f191c760e93ea5ac97c2b01f6118eaa7c6"
+    },
+    {
+      "lab": "lab-02-const-noload",
+      "case": "fixed",
+      "project": "projects/saved/fixed.fwmg.json",
+      "exit": 0,
+      "elf": "0576f65e7e84234c7bd2e81700cfb5546921848b5d0855c067c09abd4ea138ac",
+      "map": "2ba868330653c51dce9758e2d66c5f02830abd2b2a5bf413926e3a38cf4418b8",
+      "report": "f5e4ddc1acb065d64cd9b06e32f3a3f191c760e93ea5ac97c2b01f6118eaa7c6"
+    },
+    {
+      "lab": "lab-02-const-noload",
+      "case": "regression",
+      "project": "projects/saved/regression.fwmg.json",
+      "exit": 2,
+      "elf": "08c30495c3ea49e522c3b293ced8724f0fb67802bded23265ef46a17d955a0e4",
+      "map": "7072f24669bfba8e5808961afa27f6d05ad7e930d81e3ac69b1fc78e5ded7b1d",
+      "report": "abcb0949734a471aecb311b9943bf2299a46cfdfef6901bb663f01af9080ae04"
+    },
+    {
+      "lab": "lab-02-const-noload",
+      "case": "zero-load",
+      "project": "projects/saved/zero-load.fwmg.json",
+      "exit": 0,
+      "elf": "afcefe3e0699872982fde355d877392044a5b18076665245e13de4426fa68be2",
+      "map": "fa8768041b1a689728398250c7949ac6e3cb8832bddd4e01fbb9297951d23d46",
+      "report": "67e023ddeffbc5433285fa535a6549bc5595168dc31176b576a1d94c25b20c5f"
+    },
+    {
+      "lab": "lab-02-const-noload",
+      "case": "zero-noload",
+      "project": "projects/saved/zero-noload.fwmg.json",
+      "exit": 0,
+      "elf": "2be32816edbb19af43644c95ded2dfddaa3c4cfeeb6f2de039694f571c6bf8ba",
+      "map": "1bc2101ac11ca3569e8134e746cabc8ed1fb9661ea0441b8f2fcb55bb8afba12",
+      "report": "1d2d80da53370eb467897dbf819c81c489f0a192ec4baabf8efd9cfafda8ab17"
     }
   ]
 }

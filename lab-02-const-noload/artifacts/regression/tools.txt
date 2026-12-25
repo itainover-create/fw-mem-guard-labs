@@ -1,0 +1,94 @@
+$ arm-none-eabi-gcc -E -P -x c -DZERO_NOLOAD=0 src/memory.ld.S -o memory.ld
+
+$ arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -Os -Wall -Wextra -Werror -ffreestanding -fno-builtin -fdata-sections -ffunction-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident -std=c11 -DWRITABLE_TABLE=1 -DZERO_BUFFER=0 -c src/startup.c -o startup.o
+
+$ arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -Os -Wall -Wextra -Werror -ffreestanding -fno-builtin -fdata-sections -ffunction-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident -std=c11 -DWRITABLE_TABLE=1 -DZERO_BUFFER=0 -c src/table.c -o table.o
+
+$ arm-none-eabi-ld -nostdlib -z max-page-size=4096 --gc-sections --build-id=none -T memory.ld --print-memory-usage -Map=firmware.map -o firmware.elf startup.o table.o
+Memory region         Used Size  Region Size  %age Used
+           FLASH:        8316 B         1 MB      0.79%
+            SRAM:        8200 B       128 KB      6.26%
+             CCM:           0 B        64 KB      0.00%
+
+$ arm-none-eabi-ld -nostdlib -z max-page-size=4096 --gc-sections --build-id=none -T memory.ld -T src/budget.ld -o asserted.elf startup.o table.o
+arm-none-eabi-ld: SRAM static allocation exceeds module share
+
+ASSERT exit 1
+
+$ arm-none-eabi-nm -u firmware.elf
+
+$ arm-none-eabi-size firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+    120	   8196	      4	   8320	   2080	firmware.elf
+
+$ arm-none-eabi-size -A -x firmware.elf
+firmware.elf  :
+section             size         addr
+.vectors             0x8    0x8000000
+.text               0x70    0x8000008
+.data             0x2004   0x20000000
+.bss                 0x4   0x20002004
+.ARM.attributes     0x2e          0x0
+Total             0x20ae
+
+
+
+$ arm-none-eabi-objdump -h firmware.elf
+
+firmware.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .vectors      00000008  08000000  08000000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000070  08000008  08000008  00001008  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .data         00002004  20000000  08000078  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .bss          00000004  20002004  0800207c  00004004  2**2
+                  ALLOC
+  4 .ARM.attributes 0000002e  00000000  00000000  00004004  2**0
+                  CONTENTS, READONLY
+
+$ arm-none-eabi-readelf -lW firmware.elf
+
+Elf file type is EXEC (Executable file)
+Entry point 0x8000009
+There are 2 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x08000000 0x08000000 0x00078 0x00078 R E 0x1000
+  LOAD           0x002000 0x20000000 0x08000078 0x02004 0x02008 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .vectors .text 
+   01     .data .bss 
+
+$ arm-none-eabi-readelf -SW firmware.elf
+There are 9 section headers, starting at offset 0x42d8:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .vectors          PROGBITS        08000000 001000 000008 00   A  0   0  4
+  [ 2] .text             PROGBITS        08000008 001008 000070 00  AX  0   0  4
+  [ 3] .data             PROGBITS        20000000 002000 002004 00  WA  0   0  4
+  [ 4] .bss              NOBITS          20002004 004004 000004 00  WA  0   0  4
+  [ 5] .ARM.attributes   ARM_ATTRIBUTES  00000000 004004 00002e 00      0   0  1
+  [ 6] .symtab           SYMTAB          00000000 004034 0001b0 10      7  16  4
+  [ 7] .strtab           STRTAB          00000000 0041e4 0000ac 00      0   0  1
+  [ 8] .shstrtab         STRTAB          00000000 004290 000045 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+
+$ arm-none-eabi-nm -S --size-sort firmware.elf
+20002000 00000004 d adc_code
+20002004 00000004 b millivolts
+08000000 00000008 R vectors
+08000008 00000070 T Reset_Handler
+20000000 00002000 D lookup_table

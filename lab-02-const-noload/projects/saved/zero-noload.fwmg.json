@@ -1,0 +1,154 @@
+{
+  "schema": 2,
+  "paths": {
+    "baselineMap": "../../artifacts/zero-load/firmware.map",
+    "baselineElf": "../../artifacts/zero-load/firmware.elf",
+    "currentMap": "../../artifacts/zero-noload/firmware.map",
+    "currentElf": "../../artifacts/zero-noload/firmware.elf"
+  },
+  "regions": {
+    "flash": [
+      "FLASH"
+    ],
+    "ram": [
+      "CCM",
+      "SRAM"
+    ]
+  },
+  "layout": [
+    {
+      "name": "CCM",
+      "origin": 268435456,
+      "size": 65536
+    },
+    {
+      "name": "FLASH",
+      "origin": 134217728,
+      "size": 1048576
+    },
+    {
+      "name": "SRAM",
+      "origin": 536870912,
+      "size": 131072
+    }
+  ],
+  "budgets": {
+    "flash": {
+      "max_bytes": 1048576,
+      "max_growth_bytes": 1048576
+    },
+    "ram": {
+      "max_bytes": 196608,
+      "max_growth_bytes": 196608
+    },
+    "banks": {
+      "FLASH": {
+        "max_bytes": 1048576,
+        "max_growth_bytes": 1048576
+      },
+      "CCM": {
+        "max_bytes": 65536,
+        "max_growth_bytes": 65536
+      },
+      "SRAM": {
+        "max_bytes": 4096,
+        "max_growth_bytes": 131072
+      }
+    }
+  },
+  "baselineHashes": {
+    "map": "fa8768041b1a689728398250c7949ac6e3cb8832bddd4e01fbb9297951d23d46",
+    "elf": "afcefe3e0699872982fde355d877392044a5b18076665245e13de4426fa68be2"
+  },
+  "classes": [
+    [
+      ".ARM.attributes",
+      "ignore"
+    ],
+    [
+      ".bss",
+      "ram_zero"
+    ],
+    [
+      ".ccm_image",
+      "ram_initialized"
+    ],
+    [
+      ".ccm_zero",
+      "ram_zero"
+    ],
+    [
+      ".data",
+      "ram_initialized"
+    ],
+    [
+      ".rodata",
+      "flash"
+    ],
+    [
+      ".text",
+      "flash"
+    ],
+    [
+      ".vectors",
+      "flash"
+    ]
+  ],
+  "profile": {
+    "version": 2,
+    "regions": {
+      "flash": [
+        "FLASH"
+      ],
+      "ram": [
+        "CCM",
+        "SRAM"
+      ]
+    },
+    "sections": {
+      "flash": [
+        ".rodata",
+        ".text",
+        ".vectors"
+      ],
+      "ram_initialized": [
+        ".ccm_image",
+        ".data"
+      ],
+      "ram_zero": [
+        ".bss",
+        ".ccm_zero"
+      ],
+      "ignore": [
+        ".ARM.attributes"
+      ]
+    },
+    "required_sections": [
+      ".rodata"
+    ],
+    "budgets": {
+      "flash": {
+        "max_bytes": 1048576,
+        "max_growth_bytes": 1048576
+      },
+      "ram": {
+        "max_bytes": 196608,
+        "max_growth_bytes": 196608
+      },
+      "banks": {
+        "FLASH": {
+          "max_bytes": 1048576,
+          "max_growth_bytes": 1048576
+        },
+        "CCM": {
+          "max_bytes": 65536,
+          "max_growth_bytes": 65536
+        },
+        "SRAM": {
+          "max_bytes": 4096,
+          "max_growth_bytes": 131072
+        }
+      }
+    }
+  }
+}
