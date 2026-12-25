@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "regions": {"flash": ["FLASH"], "ram": ["CCM", "SRAM"]},
+  "sections": {
+    "flash": [".vectors", ".text"],
+    "ram_initialized": [".data"],
+    "ram_zero": [".bss", ".ccm_work", ".ccm_tail"],
+    "ignore": [".ARM.attributes"]
+  },
+  "required_sections": [".vectors", ".text", ".data", ".bss", ".ccm_work", ".ccm_tail"],
+  "budgets": {
+    "flash": {"max_bytes": 1048576, "max_growth_bytes": 1048576},
+    "ram": {"max_bytes": 196608, "max_growth_bytes": 196608},
+    "banks": {
+      "FLASH": {"max_bytes": 1048576, "max_growth_bytes": 1048576},
+      "CCM": {"max_bytes": 53248, "max_growth_bytes": 8192},
+      "SRAM": {"max_bytes": 126976, "max_growth_bytes": 131072}
+    }
+  }
+}

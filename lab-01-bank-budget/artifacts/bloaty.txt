@@ -1,0 +1,7 @@
+$ bloaty -d symbols -n 20 regression/firmware.elf -- baseline/firmware.elf
+    FILE SIZE        VM SIZE    
+ --------------  -------------- 
+  [NEW]     +47  [NEW] +6.00Ki    capture_window
+   +10%     +28   +13%     +28    process_samples
+  -0.6%     -31  [ = ]       0    [Unmapped]
+  +0.3%     +44   +11% +6.03Ki    TOTAL

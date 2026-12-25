@@ -1,0 +1,115 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 startup.o
+ .data          0x00000000        0x0 startup.o
+ .bss           0x00000000        0x0 startup.o
+ .text          0x00000000        0x0 telemetry.o
+ .data          0x00000000        0x0 telemetry.o
+ .bss           0x00000000        0x0 telemetry.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00100000         xr
+CCM              0x10000000         0x00010000         rw
+SRAM             0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+                0x00000004                        tail_alignment = 0x4
+
+.vectors        0x08000000        0x8
+ *(.vectors)
+ .vectors       0x08000000        0x8 startup.o
+                0x08000000                reset_vectors
+
+.text           0x08000008     0x1ab4
+ *(.text*)
+ .text.Reset_Handler
+                0x08000008       0x70 startup.o
+                0x08000008                Reset_Handler
+ .text.smooth_sample
+                0x08000078      0x94c telemetry.o
+ .text.process_samples
+                0x080009c4       0xf8 telemetry.o
+                0x080009c4                process_samples
+ *(.rodata*)
+ .rodata.crc_table
+                0x08000abc     0x1000 telemetry.o
+
+.glue_7         0x08001abc        0x0
+ .glue_7        0x08001abc        0x0 linker stubs
+
+.glue_7t        0x08001abc        0x0
+ .glue_7t       0x08001abc        0x0 linker stubs
+
+.vfp11_veneer   0x08001abc        0x0
+ .vfp11_veneer  0x08001abc        0x0 linker stubs
+
+.v4_bx          0x08001abc        0x0
+ .v4_bx         0x08001abc        0x0 linker stubs
+
+.iplt           0x08001abc        0x0
+ .iplt          0x08001abc        0x0 startup.o
+
+.rel.dyn        0x08001abc        0x0
+ .rel.iplt      0x08001abc        0x0 startup.o
+
+.data           0x20000000        0x4 load address 0x08001abc
+                0x20000000                        __data_start = .
+ *(.data*)
+ .data.input_seed
+                0x20000000        0x4 telemetry.o
+                0x20000004                        __data_end = .
+                0x08001abc                        __data_load = LOADADDR (.data)
+
+.igot.plt       0x20000004        0x0 load address 0x08001ac0
+ .igot.plt      0x20000004        0x0 startup.o
+
+.bss            0x20000004        0x4 load address 0x08001ac0
+                0x20000004                        __bss_start = .
+ *(.bss*)
+ .bss.event_count
+                0x20000004        0x4 telemetry.o
+ *(COMMON)
+ *(.slow.capture)
+                0x20000008                        __bss_end = .
+
+.ccm_work       0x10000000     0xd804
+                0x10000000                        __work_start = .
+ *(.fast.histogram)
+ .fast.histogram
+                0x10000000     0x6000 telemetry.o
+ *(.fast.history)
+ .fast.history  0x10006000     0x6000 telemetry.o
+ *(.fast.frames)
+ .fast.frames   0x1000c000        0x4 telemetry.o
+ *(.fast.capture)
+ .fast.capture  0x1000c004     0x1800 telemetry.o
+                0x1000d804                        __work_end = .
+
+.ccm_tail       0x1000d804        0x4
+                0x1000d804                        __tail_start = .
+ *(.fast.checksum)
+ .fast.checksum
+                0x1000d804        0x4 telemetry.o
+                0x1000d808                        __tail_end = .
+                0x20020000                        __stack_top = (ORIGIN (SRAM) + LENGTH (SRAM))
+                0x00000001                        ASSERT ((__bss_end <= (__stack_top - 0x1000)), leave at least 4 KiB SRAM for stack)
+
+/DISCARD/
+ *(.comment)
+ *(.note*)
+LOAD startup.o
+LOAD telemetry.o
+OUTPUT(firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e startup.o
+ .ARM.attributes
+                0x0000002e       0x2e telemetry.o

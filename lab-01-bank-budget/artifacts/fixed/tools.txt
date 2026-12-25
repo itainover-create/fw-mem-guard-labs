@@ -1,0 +1,69 @@
+$ arm-none-eabi-gcc -std=c11 -Os -Wall -Wextra -Werror -mcpu=cortex-m4 -mthumb -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident -DCAPTURE=1 '-DCAPTURE_SECTION=".slow.capture"' -c src/startup.c -o startup.o
+$ arm-none-eabi-gcc -std=c11 -Os -Wall -Wextra -Werror -mcpu=cortex-m4 -mthumb -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident -DCAPTURE=1 '-DCAPTURE_SECTION=".slow.capture"' -c src/telemetry.c -o telemetry.o
+$ arm-none-eabi-ld -nostdlib -z max-page-size=4096 --gc-sections --build-id=none --defsym=tail_alignment=4 -T src/memory.ld --print-memory-usage -Map=firmware.map -o firmware.elf startup.o telemetry.o
+Memory region         Used Size  Region Size  %age Used
+           FLASH:        6848 B         1 MB      0.65%
+             CCM:       49160 B        64 KB     75.01%
+            SRAM:        6152 B       128 KB      4.69%
+
+$ arm-none-eabi-ld -nostdlib -z max-page-size=4096 --gc-sections --build-id=none --defsym=tail_alignment=4 -T src/memory.ld -T src/budget.ld -o asserted.elf startup.o telemetry.o
+
+ASSERT exit 0
+
+default-size
+$ arm-none-eabi-size firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+   6844	      4	  55308	  62156	   f2cc	firmware.elf
+
+
+section-sizes
+$ arm-none-eabi-size -A -x firmware.elf
+firmware.elf  :
+section             size         addr
+.vectors             0x8    0x8000000
+.text             0x1ab4    0x8000008
+.data                0x4   0x20000000
+.bss              0x1804   0x20000004
+.ccm_work         0xc004   0x10000000
+.ccm_tail            0x4   0x1000c004
+.ARM.attributes     0x2e          0x0
+Total             0xf2fa
+
+
+
+
+symbols
+$ arm-none-eabi-nm -S --size-sort firmware.elf
+1000c000 00000004 b completed_frames
+20000004 00000004 b event_count
+20000000 00000004 d input_seed
+1000c004 00000004 b latest_checksum
+08000000 00000008 R reset_vectors
+08000008 00000070 T Reset_Handler
+080009c4 000000f8 T process_samples
+08000078 0000094c t smooth_sample
+08000abc 00001000 t crc_table
+20000008 00001800 b capture_window
+10000000 00006000 b histogram
+10006000 00006000 b history
+
+
+segments
+$ arm-none-eabi-readelf -lW firmware.elf
+
+Elf file type is EXEC (Executable file)
+Entry point 0x8000009
+There are 3 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x08000000 0x08000000 0x01abc 0x01abc R E 0x1000
+  LOAD           0x003000 0x20000000 0x08001abc 0x00004 0x01808 RW  0x1000
+  LOAD           0x000000 0x10000000 0x10000000 0x00000 0x0c008 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .vectors .text 
+   01     .data .bss 
+   02     .ccm_work .ccm_tail 
+

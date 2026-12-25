@@ -1,0 +1,32 @@
+{
+  "lab-01-bank-budget": {
+    "alignment/firmware.map": {
+      "objects": [
+        "startup.o",
+        "telemetry.o"
+      ],
+      "archives": {}
+    },
+    "baseline/firmware.map": {
+      "objects": [
+        "startup.o",
+        "telemetry.o"
+      ],
+      "archives": {}
+    },
+    "fixed/firmware.map": {
+      "objects": [
+        "startup.o",
+        "telemetry.o"
+      ],
+      "archives": {}
+    },
+    "regression/firmware.map": {
+      "objects": [
+        "startup.o",
+        "telemetry.o"
+      ],
+      "archives": {}
+    }
+  }
+}

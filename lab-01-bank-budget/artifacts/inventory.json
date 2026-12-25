@@ -1,0 +1,47 @@
+{
+  "target": "STM32F407VGT6",
+  "tools": {
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "arm-none-eabi-ld": "GNU ld (2.44-3+23+b1) 2.44",
+    "bloaty": "Bloaty McBloatface 1.1"
+  },
+  "linked_libraries": [],
+  "builds": {
+    "baseline": {
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6820 B         1 MB      0.65%\n             CCM:       49160 B        64 KB     75.01%\n            SRAM:           8 B       128 KB      0.01%\n",
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "telemetry.o",
+        "linker stubs"
+      ]
+    },
+    "regression": {
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6848 B         1 MB      0.65%\n             CCM:       55304 B        64 KB     84.39%\n            SRAM:           8 B       128 KB      0.01%\n",
+      "assert_exit": 1,
+      "linked_inputs": [
+        "startup.o",
+        "telemetry.o",
+        "linker stubs"
+      ]
+    },
+    "fixed": {
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6848 B         1 MB      0.65%\n             CCM:       49160 B        64 KB     75.01%\n            SRAM:        6152 B       128 KB      4.69%\n",
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "telemetry.o",
+        "linker stubs"
+      ]
+    },
+    "alignment": {
+      "region_usage": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6820 B         1 MB      0.65%\n             CCM:       50180 B        64 KB     76.57%\n            SRAM:           8 B       128 KB      0.01%\n",
+      "assert_exit": 0,
+      "linked_inputs": [
+        "startup.o",
+        "telemetry.o",
+        "linker stubs"
+      ]
+    }
+  }
+}

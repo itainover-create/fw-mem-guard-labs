@@ -1,0 +1,41 @@
+{
+  "cli_sha256": "446158f79173cfaa78f77691c5cee55bcf4bc145a5ff8908816ac4b8a382ca13",
+  "cases": [
+    {
+      "lab": "lab-01-bank-budget",
+      "case": "alignment",
+      "project": "artifacts/alignment/compare.fwmg.json",
+      "exit": 0,
+      "elf": "37de87b63e5d29d525858fef50959bc1863b793dc03bcdb0168ddad29a74456f",
+      "map": "391e0b2f9fc2a2e2bd55851cdfd5666e4209323c6c499f5ca844ee2559983a98",
+      "report": "3cd18b6ff48a9aa408892e6dc0937631ea78496d319031a93c37cb6806e74e3a"
+    },
+    {
+      "lab": "lab-01-bank-budget",
+      "case": "baseline",
+      "project": "artifacts/baseline/compare.fwmg.json",
+      "exit": 0,
+      "elf": "4775ef4400905f539b1111f910fb76251dfdb6f6fc867aefcbfcf54d48f0aa14",
+      "map": "70707828a8e5d96cb1a8193a2af091c8339ba1979abfcb5bb1085b6d2dc18143",
+      "report": "004cad24937b0a4c539e477c3f26818c05a9d744bf4d5bc8fac4eb7c3785628f"
+    },
+    {
+      "lab": "lab-01-bank-budget",
+      "case": "fixed",
+      "project": "artifacts/fixed/compare.fwmg.json",
+      "exit": 0,
+      "elf": "159b4aabfc0650b7e034f2d50d3af37b06cdaa7b82f4c75222ad1ac418609ec8",
+      "map": "43094cf14d8e81a91b776daba96908cedf1853ecf1627acb0f26e816d357d25d",
+      "report": "41c54a0dd9677a015d4acfab6789709002e3ad9604e5a7d8184d9d4bf6ec8808"
+    },
+    {
+      "lab": "lab-01-bank-budget",
+      "case": "regression",
+      "project": "artifacts/regression/compare.fwmg.json",
+      "exit": 2,
+      "elf": "984d8a0b8991c8baebb0a58207fc43d5e4f39f5f4c06d283a7d8b72d82f75edb",
+      "map": "405bd50237cd9b226f5ee00e4735c0b241338185660da87a34fb614cf07cb9db",
+      "report": "b424f72d8aceeb6ebfa481b367c17970054f6bbf06441aab172e191f2207cd4e"
+    }
+  ]
+}
