@@ -1,0 +1,9 @@
+{
+  "flash": {"max_bytes": 65536, "max_growth_bytes": 65536},
+  "ram": {"max_bytes": 16384, "max_growth_bytes": 16384},
+  "banks": {
+    "FLASH": {"max_bytes": 65536, "max_growth_bytes": 4096},
+    "SRAM": {"max_bytes": 12288, "max_growth_bytes": 12288},
+    "CCM": {"max_bytes": 4096, "max_growth_bytes": 4096}
+  }
+}

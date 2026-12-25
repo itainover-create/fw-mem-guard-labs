@@ -6,6 +6,7 @@ These exercises use the same STM32F407VGT6 memory map (1 MiB Flash, 128 KiB ordi
 |---|---|---|
 | [1 · Bank budget](docs/01-bank-budget.md) | The image links. Did a recording buffer spend memory reserved for fast acquisition? | Lab 01's baseline and regression MAP/ELF, then compare.fwmg.json |
 | [2 · const and the load image](docs/02-const-load-image.md) | Can the size total stay unchanged while a module exceeds its SRAM allowance? | Lab 02's baseline and regression, then the separate zero-load and zero-noload pair |
+| [3 · Per-change growth](docs/03-flash-growth-ci.md) | Can code fit its Flash slot yet deserve a failing growth check? | Lab 03's three logger images and their link commands |
 
 In a review, keep the baseline fixed while comparing the regression and the proposed fix. Start each lab by predicting the bank, the direction of change and the policy decision. Make a note of the first thing the MAP can prove that the default size total cannot. An intentional policy breach returns CLI exit 2; that is not a tool crash.
 
@@ -26,4 +27,4 @@ python3 replay_cases.py fw-mem-guard-0.6.0-linux-x64.tar.gz
 
 ## License
 
-The original code is under the [MIT License](LICENSE). The text of this README and of the articles is under [CC BY 4.0](LICENSE-TEXT). The screenshots in `docs/images` are included for these exercises only, and neither license covers them.
+The original code is under the [MIT License](LICENSE). The text of this README and of the articles is under [CC BY 4.0](LICENSE-TEXT). The screenshots in `docs/images` are included for these exercises only, and neither license covers them. The firmware images of Lab 03 contain newlib-nano and libgcc code under its own terms. See the [notices](lab-03-printf-float/licenses/linked.json).

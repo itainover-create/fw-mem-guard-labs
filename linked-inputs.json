@@ -65,5 +65,157 @@
       ],
       "archives": {}
     }
+  },
+  "lab-03-printf-float": {
+    "baseline/firmware.map": {
+      "objects": [
+        "logger.o",
+        "ram_io.o",
+        "startup.o"
+      ],
+      "archives": {
+        "libs/libc_nano.a": [
+          "libc_a-closer.o",
+          "libc_a-errno.o",
+          "libc_a-fflush.o",
+          "libc_a-findfp.o",
+          "libc_a-freer.o",
+          "libc_a-fstatr.o",
+          "libc_a-fvwrite.o",
+          "libc_a-fwalk.o",
+          "libc_a-impure.o",
+          "libc_a-isattyr.o",
+          "libc_a-lseekr.o",
+          "libc_a-makebuf.o",
+          "libc_a-mallocr.o",
+          "libc_a-memchr.o",
+          "libc_a-memcpy.o",
+          "libc_a-memmove.o",
+          "libc_a-memset.o",
+          "libc_a-mlock.o",
+          "libc_a-msizer.o",
+          "libc_a-nano-vfprintf.o",
+          "libc_a-nano-vfprintf_i.o",
+          "libc_a-printf.o",
+          "libc_a-readr.o",
+          "libc_a-reallocr.o",
+          "libc_a-reent.o",
+          "libc_a-sbrkr.o",
+          "libc_a-stdio.o",
+          "libc_a-wbuf.o",
+          "libc_a-writer.o",
+          "libc_a-wsetup.o"
+        ],
+        "libs/libgcc.a": []
+      }
+    },
+    "fixed/firmware.map": {
+      "objects": [
+        "logger.o",
+        "ram_io.o",
+        "startup.o"
+      ],
+      "archives": {
+        "libs/libc_nano.a": [
+          "libc_a-closer.o",
+          "libc_a-errno.o",
+          "libc_a-fflush.o",
+          "libc_a-findfp.o",
+          "libc_a-freer.o",
+          "libc_a-fstatr.o",
+          "libc_a-fvwrite.o",
+          "libc_a-fwalk.o",
+          "libc_a-impure.o",
+          "libc_a-isattyr.o",
+          "libc_a-lseekr.o",
+          "libc_a-makebuf.o",
+          "libc_a-mallocr.o",
+          "libc_a-memchr.o",
+          "libc_a-memcpy.o",
+          "libc_a-memmove.o",
+          "libc_a-memset.o",
+          "libc_a-mlock.o",
+          "libc_a-msizer.o",
+          "libc_a-nano-vfprintf.o",
+          "libc_a-nano-vfprintf_i.o",
+          "libc_a-printf.o",
+          "libc_a-readr.o",
+          "libc_a-reallocr.o",
+          "libc_a-reent.o",
+          "libc_a-sbrkr.o",
+          "libc_a-stdio.o",
+          "libc_a-wbuf.o",
+          "libc_a-writer.o",
+          "libc_a-wsetup.o"
+        ],
+        "libs/libgcc.a": []
+      }
+    },
+    "regression/firmware.map": {
+      "objects": [
+        "logger.o",
+        "ram_io.o",
+        "startup.o"
+      ],
+      "archives": {
+        "libs/libc_nano.a": [
+          "libc_a-abort.o",
+          "libc_a-assert.o",
+          "libc_a-callocr.o",
+          "libc_a-closer.o",
+          "libc_a-ctype_.o",
+          "libc_a-dtoa.o",
+          "libc_a-errno.o",
+          "libc_a-fflush.o",
+          "libc_a-findfp.o",
+          "libc_a-fprintf.o",
+          "libc_a-freer.o",
+          "libc_a-fstatr.o",
+          "libc_a-fvwrite.o",
+          "libc_a-fwalk.o",
+          "libc_a-impure.o",
+          "libc_a-isattyr.o",
+          "libc_a-locale.o",
+          "libc_a-localeconv.o",
+          "libc_a-lseekr.o",
+          "libc_a-makebuf.o",
+          "libc_a-malloc.o",
+          "libc_a-mallocr.o",
+          "libc_a-mbtowc_r.o",
+          "libc_a-memchr.o",
+          "libc_a-memcpy.o",
+          "libc_a-memmove.o",
+          "libc_a-memset.o",
+          "libc_a-mlock.o",
+          "libc_a-mprec.o",
+          "libc_a-msizer.o",
+          "libc_a-nano-vfprintf.o",
+          "libc_a-nano-vfprintf_float.o",
+          "libc_a-nano-vfprintf_i.o",
+          "libc_a-printf.o",
+          "libc_a-readr.o",
+          "libc_a-reallocr.o",
+          "libc_a-reent.o",
+          "libc_a-sbrkr.o",
+          "libc_a-signal.o",
+          "libc_a-signalr.o",
+          "libc_a-stdio.o",
+          "libc_a-strcmp.o",
+          "libc_a-strlen.o",
+          "libc_a-wbuf.o",
+          "libc_a-wctomb_r.o",
+          "libc_a-writer.o",
+          "libc_a-wsetup.o"
+        ],
+        "libs/libgcc.a": [
+          "_arm_addsubdf3.o",
+          "_arm_cmpdf2.o",
+          "_arm_fixdfsi.o",
+          "_arm_muldf3.o",
+          "_arm_muldivdf3.o",
+          "_arm_unorddf2.o"
+        ]
+      }
+    }
   }
 }

@@ -1,0 +1,91 @@
+$ bloaty -d symbols -n 0 regression/firmware.elf -- baseline/firmware.elf
+    FILE SIZE        VM SIZE    
+ --------------  -------------- 
+  [NEW] +3.88Ki  [NEW] +3.67Ki    _dtoa_r
+  [NEW] +1.37Ki  [NEW] +1.29Ki    _printf_float
+  [NEW]    +684  [NEW]    +630    __adddf3
+  [NEW]    +650  [NEW]    +596    __aeabi_dmul
+   +68%    +576  [ = ]       0    [section .symtab]
+  [NEW]    +534  [NEW]    +464    __aeabi_ddiv
+  [NEW]    +432  [NEW]    +376    __mdiff
+  [NEW]    +423  [NEW]    +364    __multiply
+  [NEW]    +412  [NEW]    +364    __global_locale
+  +121%    +339  +121%    +339    [section .text]
+  [NEW]    +323  [NEW]    +300    quorem
+  [NEW]    +316  [NEW]    +294    __cvt
+  [NEW]    +297  [NEW]    +257    _ctype_
+  [NEW]    +289  [NEW]    +232    __lshift
+  [NEW]    +283  [NEW]    +224    __pow5mult
+  [NEW]    +255  [NEW]    +216    strlen
+   +68%    +254  [ = ]       0    [section .strtab]
+  [NEW]    +242  [NEW]    +188    __d2b
+  [NEW]    +234  [NEW]    +180    __s2b
+  [NEW]    +229  [NEW]    +200    __mprec_tens
+  [NEW]    +214  [NEW]    +192    __b2d
+  [NEW]    +214  [NEW]    +156    __multadd
+  [NEW]    +195  [NEW]    +122    __cmpdf2
+  [NEW]    +191  [NEW]    +132    __exponent
+  [NEW]    +184  [NEW]    +128    _Balloc
+  [NEW]    +159  [NEW]    +100    __sigtramp
+  [NEW]    +146  [NEW]     +90    __floatdidf
+  [NEW]    +138  [NEW]     +84    raise
+  [NEW]    +133  [NEW]     +78    __fixdfsi
+  [NEW]    +131  [NEW]     +76    signal
+  [NEW]    +130  [NEW]     +76    __ulp
+  [NEW]    +129  [NEW]     +88    __any_on
+  [NEW]    +126  [NEW]     +64    __assert_func
+  [NEW]    +125  [NEW]     +96    __sigtramp_r
+  [NEW]    +124  [NEW]     +66    __extendsfdf2
+  [NEW]    +122  [NEW]     +72    _Bfree
+  [NEW]    +120  [NEW]     +94    __lo0bits
+  [NEW]    +118  [NEW]     +44    __aeabi_dcmpun
+  [NEW]    +117  [NEW]     +90    __copybits
+  [NEW]    +117  [NEW]     +56    _mprec_log10
+  [NEW]    +114  [NEW]     +90    __ratio
+  [NEW]    +112  [NEW]     +16    __gtdf2
+  [NEW]    +106  [NEW]     +52    _init_signal
+  [NEW]    +105  [NEW]     +80    _raise_r
+  [NEW]    +105  [NEW]     +40    fprintf
+  [NEW]    +100  [NEW]     +44    _kill_r
+  [NEW]    +100  [NEW]     +74    _signal_r
+  [NEW]     +98  [NEW]     +44    __i2b
+  [NEW]     +94  [NEW]     +68    __hi0bits
+  [NEW]     +90  [NEW]     +34    __floatsidf
+  [NEW]     +89  [NEW]     +30    __aeabi_ui2d
+  [NEW]     +85  [NEW]     +62    __mcmp
+  [NEW]     +83  [NEW]     +28    _fprintf_r
+  [NEW]     +80  [NEW]     +16    __aeabi_cdcmple
+  [NEW]     +78  [NEW]     +20    _mbtowc_r
+  [NEW]     +78  [NEW]     +20    _wctomb_r
+  [NEW]     +75  [NEW]     +16    __aeabi_ul2d
+  [NEW]     +73  [NEW]     +42    __ascii_mbtowc
+  [NEW]     +73  [NEW]     +40    __mprec_tinytens
+  [NEW]     +72  [NEW]     +40    __mprec_bigtens
+  [NEW]     +71  [NEW]     +16    malloc
+  [NEW]     +70  [NEW]      +8    _localeconv_r
+  [NEW]     +67  [NEW]      +8    localeconv
+  [NEW]     +65  [NEW]     +44    _init_signal_r
+  [NEW]     +64  [NEW]     +38    _calloc_r
+  [NEW]     +58  [NEW]      +4    __aeabi_dsub
+  [NEW]     +57  [NEW]     +26    __ascii_wctomb
+  [NEW]     +54  [NEW]     +16    _kill
+  [NEW]     +53  [NEW]     +16    free
+  [NEW]     +50  [NEW]     +12    p05.0
+  [NEW]     +49  [NEW]     +16    __aeabi_cdrcmple
+  [NEW]     +49  [NEW]     +18    __aeabi_dcmpeq
+  [NEW]     +49  [NEW]     +18    __aeabi_dcmpge
+  [NEW]     +49  [NEW]     +18    __aeabi_dcmpgt
+  [NEW]     +49  [NEW]     +18    __aeabi_dcmple
+  [NEW]     +49  [NEW]     +18    __aeabi_dcmplt
+  +600%     +48  +600%     +48    [LOAD #0 [RX]]
+  [NEW]     +46  [NEW]      +4    _getpid_r
+  [NEW]     +44  [NEW]      +4    _getpid
+  [NEW]     +40  [NEW]      +2    _exit
+  [NEW]     +36  [NEW]     +14    abort
+  [NEW]     +35  [NEW]     +10    __assert
+  [NEW]     +35  [NEW]      +4    __localeconv_l
+   +21%     +24   +46%     +24    log_temperatures
+   +62%     +16  [ = ]       0    _read
+  -1.0%      -1  [ = ]       0    vfiprintf
+ -14.6%    -815  [ = ]       0    [Unmapped]
+   +98% +16.9Ki  +185% +13.2Ki    TOTAL

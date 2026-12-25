@@ -81,6 +81,33 @@
       "elf": "2be32816edbb19af43644c95ded2dfddaa3c4cfeeb6f2de039694f571c6bf8ba",
       "map": "1bc2101ac11ca3569e8134e746cabc8ed1fb9661ea0441b8f2fcb55bb8afba12",
       "report": "1d2d80da53370eb467897dbf819c81c489f0a192ec4baabf8efd9cfafda8ab17"
+    },
+    {
+      "lab": "lab-03-printf-float",
+      "case": "baseline",
+      "project": "projects/saved/baseline.fwmg.json",
+      "exit": 0,
+      "elf": "8b59a86fb9ed1783e171373d80a0140a83c3ab7b879030b444c9612b72f17034",
+      "map": "7da027ed9d3c38d80c7c486986b4f4574d5e148be05d8e1dbb63fb1c34112c9d",
+      "report": "569c9a3a11050837098313a4211187c15f132873ec6cd2e1966d28ba5f0bbae5"
+    },
+    {
+      "lab": "lab-03-printf-float",
+      "case": "fixed",
+      "project": "projects/saved/fixed.fwmg.json",
+      "exit": 0,
+      "elf": "2a31cbaf3b6dee458dda8b31de9beaa3d76107ca4d422ad3c8747dd1b8e89b9a",
+      "map": "922ccd57341ab579322ac8d9c98a1677b521803a557d3df065f5c5b33246dcbf",
+      "report": "29b783a1ece2db01fa935244d697fac8cbbd5d24657ba72e5a814309ca2a5871"
+    },
+    {
+      "lab": "lab-03-printf-float",
+      "case": "regression",
+      "project": "projects/saved/regression.fwmg.json",
+      "exit": 2,
+      "elf": "22a4054849207646349866626a9bec46977826310943fa51fc078ee448937145",
+      "map": "7b81eaec32246829d08d2757f4379d65cb290dd84e79c1f04c75bf7e910ab561",
+      "report": "700ef89c48e816da2299e877c7d0cf203ece5b1a422eae5369af03abc369406d"
     }
   ]
 }

@@ -1,0 +1,139 @@
+{
+  "schema": 2,
+  "paths": {
+    "baselineMap": "../../artifacts/baseline/firmware.map",
+    "baselineElf": "../../artifacts/baseline/firmware.elf",
+    "currentMap": "../../artifacts/fixed/firmware.map",
+    "currentElf": "../../artifacts/fixed/firmware.elf"
+  },
+  "regions": {
+    "flash": [
+      "FLASH"
+    ],
+    "ram": [
+      "CCM",
+      "SRAM"
+    ]
+  },
+  "layout": [
+    {
+      "name": "CCM",
+      "origin": 268435456,
+      "size": 65536
+    },
+    {
+      "name": "FLASH",
+      "origin": 134217728,
+      "size": 1048576
+    },
+    {
+      "name": "SRAM",
+      "origin": 536870912,
+      "size": 131072
+    }
+  ],
+  "budgets": {
+    "flash": {
+      "max_bytes": 65536,
+      "max_growth_bytes": 65536
+    },
+    "ram": {
+      "max_bytes": 16384,
+      "max_growth_bytes": 16384
+    },
+    "banks": {
+      "FLASH": {
+        "max_bytes": 65536,
+        "max_growth_bytes": 4096
+      },
+      "SRAM": {
+        "max_bytes": 12288,
+        "max_growth_bytes": 12288
+      },
+      "CCM": {
+        "max_bytes": 4096,
+        "max_growth_bytes": 4096
+      }
+    }
+  },
+  "baselineHashes": {
+    "map": "7da027ed9d3c38d80c7c486986b4f4574d5e148be05d8e1dbb63fb1c34112c9d",
+    "elf": "8b59a86fb9ed1783e171373d80a0140a83c3ab7b879030b444c9612b72f17034"
+  },
+  "classes": [
+    [
+      ".ARM.attributes",
+      "ignore"
+    ],
+    [
+      ".bss",
+      "ram_zero"
+    ],
+    [
+      ".data",
+      "ram_initialized"
+    ],
+    [
+      ".text",
+      "flash"
+    ],
+    [
+      ".vectors",
+      "flash"
+    ]
+  ],
+  "profile": {
+    "version": 2,
+    "regions": {
+      "flash": [
+        "FLASH"
+      ],
+      "ram": [
+        "CCM",
+        "SRAM"
+      ]
+    },
+    "sections": {
+      "flash": [
+        ".text",
+        ".vectors"
+      ],
+      "ram_initialized": [
+        ".data"
+      ],
+      "ram_zero": [
+        ".bss"
+      ],
+      "ignore": [
+        ".ARM.attributes"
+      ]
+    },
+    "required_sections": [
+      ".text"
+    ],
+    "budgets": {
+      "flash": {
+        "max_bytes": 65536,
+        "max_growth_bytes": 65536
+      },
+      "ram": {
+        "max_bytes": 16384,
+        "max_growth_bytes": 16384
+      },
+      "banks": {
+        "FLASH": {
+          "max_bytes": 65536,
+          "max_growth_bytes": 4096
+        },
+        "SRAM": {
+          "max_bytes": 12288,
+          "max_growth_bytes": 12288
+        },
+        "CCM": {
+          "max_bytes": 4096,
+          "max_growth_bytes": 4096
+        }
+      }
+    }
+  }
+}

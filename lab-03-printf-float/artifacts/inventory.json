@@ -1,0 +1,26 @@
+{
+  "target": "STM32F407VGT6",
+  "tools": {
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "arm-none-eabi-ld": "GNU ld (2.44-3+23+b1) 2.44",
+    "bloaty": "Bloaty McBloatface 1.1",
+    "node": "v24.22.3"
+  },
+  "packages": {
+    "gcc-arm-none-eabi": "15:14.2.rel1-1",
+    "binutils-arm-none-eabi": "2.44-3+23+b1",
+    "libnewlib-arm-none-eabi": "4.5.0.20241231-1",
+    "libnewlib-dev": "4.5.0.20241231-1"
+  },
+  "multilib": "thumb/v7e-m/nofp",
+  "archive_sha256": {
+    "libc_nano.a": "7f89e9c8314c54bd8f2e28ce45f1daa8abd2b2ba789cf3b0b2bef7c297970901",
+    "libgcc.a": "395935bf4726d56b5468b4c32cd698cbde57370811ade58ddebb9caab3f15921"
+  },
+  "gnu_ld": {
+    "baseline": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6680 B         1 MB      0.64%\n            SRAM:         696 B       128 KB      0.53%\n             CCM:           0 B        64 KB      0.00%\n",
+    "regression": "Memory region         Used Size  Region Size  %age Used\n           FLASH:       20148 B         1 MB      1.92%\n            SRAM:        1060 B       128 KB      0.81%\n             CCM:           0 B        64 KB      0.00%\n",
+    "fixed": "Memory region         Used Size  Region Size  %age Used\n           FLASH:        6712 B         1 MB      0.64%\n            SRAM:         696 B       128 KB      0.53%\n             CCM:           0 B        64 KB      0.00%\n"
+  },
+  "growth_rationale": "The logger has a 64 KiB Flash slot; reserve at most one 4 KiB increment per code review to retain room for subsequent features."
+}
