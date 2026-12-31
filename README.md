@@ -12,6 +12,12 @@
 
 [Watch 42 seconds of Lab 03](https://itainover-create.github.io/fw-mem-guard/firmware-memory-demo.html) · [Compare two builds from my project](https://itainover-create.github.io/fw-mem-guard/TRY_IT.html#your-builds) · [See GitHub block the Lab 03 pull request](https://github.com/itainover-create/fw-mem-guard-pr-demo) · [Action 0.6.1: one byte changes the verdict](https://itainover-create.github.io/fw-mem-guard/github-action-memory-budget.html)
 
+**Have a `.map` file of your own?** [Open it in the map viewer](https://itainover-create.github.io/fw-mem-guard/linker-map-viewer.html) to see what fills Flash and RAM, or compare two builds. It runs in your browser and uploads nothing.
+
+## What does one line cost in Flash?
+
+[`flash-cost/`](flash-cost/README.md) builds 24 small programs twice, with one line and without it, and lets the linker report the difference. For example, `assert(v > 0)` adds 4,412 B with newlib-nano. One static object inside a C++ function adds 80,880 B with the default library and 56 B with newlib-nano. [Full table and explanations](https://itainover-create.github.io/fw-mem-guard/flash-cost-of-one-line.html). Unlike the labs, this one needs an Arm GNU toolchain and Node.js.
+
 ## How each lab works
 
 1. **The challenge.** A change that links and looks harmless.
