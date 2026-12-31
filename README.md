@@ -1,5 +1,28 @@
 # Firmware memory labs: code-review exercises for Flash and RAM budgets
 
+## Three changes that link. Which would you approve?
+
+| Review | Measured surprise | What would you change? |
+|---|---|---|
+| [Lab 01 · STM32 CCM RAM](docs/01-bank-budget.md) | [**2,056 B** over the CCM limit](https://itainover-create.github.io/fw-mem-guard/stm32-ccm-ram-budget.html) | Move a 6 KiB buffer without shrinking it. |
+| [Lab 02 · const, Flash and SRAM](docs/02-const-load-image.md) | [**+8 KiB** SRAM with the same size total](https://itainover-create.github.io/fw-mem-guard/stm32-const-ram-gnu-size.html) | Find a writable table whose load image never went away. |
+| [Lab 03 · printf and Flash growth](docs/03-flash-growth-ci.md) | [**+13,468 B** Flash for the float change](https://itainover-create.github.io/fw-mem-guard/newlib-nano-printf-float-flash.html) | Keep a decimal digit with just 32 B of growth. |
+
+**You need no board, debug probe or toolchain.** Every lab compares files that are already linked. [Get all three cases as a pinned ZIP](https://github.com/itainover-create/fw-mem-guard-labs/archive/451ddc758a108e71845d4311f2272d2d241b62af.zip). Extract the whole tree. Do not flash these files. Read a lab in your browser, or open the extracted root in VS Code with FW Mem Guard installed. Use **FW Mem Guard: Open Project**, choose the regression project listed in the lab and run **FW Mem Guard: Compare Builds**. Repeat with the fixed project. Do not replace the baseline.
+
+[Watch 42 seconds of Lab 03](https://itainover-create.github.io/fw-mem-guard/firmware-memory-demo.html) · [Compare two builds from my project](https://itainover-create.github.io/fw-mem-guard/TRY_IT.html#your-builds) · [Action 0.6.1: one byte changes the verdict](https://itainover-create.github.io/fw-mem-guard/github-action-memory-budget.html)
+
+## How each lab works
+
+1. **The challenge.** A change that links and looks harmless.
+2. **Predict the result.** Write down a number before you look.
+3. **Run the experiment.** Open the saved project in VS Code, or read the measurements in your browser.
+4. **Understand the evidence.** Find the bytes in the MAP file.
+5. **Fix it.** Compare the fixed build with the same baseline.
+6. **Try your own build.** Use two builds from your project.
+
+## What the examples measure
+
 These exercises use the same STM32F407VGT6 memory map (1 MiB Flash, 128 KiB ordinary SRAM and 64 KiB CCM), and each one tests a different review decision. Work from the provided final GNU ld MAP and matching little-endian Arm ELF32 files. You need neither a compiler nor a board to read the measurements. Start with your own tools. Do not flash the ELF files; the exercises concern linked layout, not measured runtime behavior.
 
 | Start here | The review question | What to open first |
