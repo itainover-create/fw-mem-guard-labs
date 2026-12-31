@@ -10,7 +10,7 @@
 
 **You need no board, debug probe or toolchain.** Every lab compares files that are already linked. [Get all three cases as a pinned ZIP](https://github.com/itainover-create/fw-mem-guard-labs/archive/451ddc758a108e71845d4311f2272d2d241b62af.zip). Extract the whole tree. Do not flash these files. Read a lab in your browser, or open the extracted root in VS Code with FW Mem Guard installed. Use **FW Mem Guard: Open Project**, choose the regression project listed in the lab and run **FW Mem Guard: Compare Builds**. Repeat with the fixed project. Do not replace the baseline.
 
-[Watch 42 seconds of Lab 03](https://itainover-create.github.io/fw-mem-guard/firmware-memory-demo.html) · [Compare two builds from my project](https://itainover-create.github.io/fw-mem-guard/TRY_IT.html#your-builds) · [Action 0.6.1: one byte changes the verdict](https://itainover-create.github.io/fw-mem-guard/github-action-memory-budget.html)
+[Watch 42 seconds of Lab 03](https://itainover-create.github.io/fw-mem-guard/firmware-memory-demo.html) · [Compare two builds from my project](https://itainover-create.github.io/fw-mem-guard/TRY_IT.html#your-builds) · [See GitHub block the Lab 03 pull request](https://github.com/itainover-create/fw-mem-guard-pr-demo) · [Action 0.6.1: one byte changes the verdict](https://itainover-create.github.io/fw-mem-guard/github-action-memory-budget.html)
 
 ## How each lab works
 
@@ -20,6 +20,8 @@
 4. **Understand the evidence.** Find the bytes in the MAP file.
 5. **Fix it.** Compare the fixed build with the same baseline.
 6. **Try your own build.** Use two builds from your project.
+
+Lab 03 also shows the change as a pull request, the merge that GitHub blocked and the fix that passed.
 
 ## What the examples measure
 

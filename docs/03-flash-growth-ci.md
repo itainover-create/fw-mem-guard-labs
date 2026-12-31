@@ -48,9 +48,27 @@ A fix operating on integer tenths must preserve the sign of -0.5 and avoid overf
 
 *Integer-tenths fix: FLASH grows by 32 bytes and every check passes. FW Mem Guard 0.6.0.*
 
-**Carry it into CI.** Compare completed base/head pairs using a base-owned budget, an immutable Action commit and a checksum-verified CLI archive. Strict mode should convert a policy violation to a failing job; warning mode should report it without failing the job. The local comparisons above are not proof of either hosted outcome. A workflow summary is not a PR comment. A failed job is not proof that merging was blocked: that additionally requires a required check and a recorded PR/ruleset state.
+## See the pull request
 
-**Versions used for the CI check.** Action [v0.6.0](https://github.com/itainover-create/fw-mem-guard-action/releases/tag/v0.6.0) at commit `9291686847e87bbc8c66e5fb3973c3cc39b029c3`, with the Linux CLI from [release v0.6.0](https://github.com/itainover-create/fw-mem-guard/releases/tag/v0.6.0), SHA-256 `446158f79173cfaa78f77691c5cee55bcf4bc145a5ff8908816ac4b8a382ca13`. Run locally on the three images, strict mode ended with exit 2 for the floating formatter and 0 for the other two. Warning mode ended with 0 for all three and still reported CLI exit 2 for the floating formatter.
+The [public demo](https://github.com/itainover-create/fw-mem-guard-pr-demo) builds the base commit and the proposed commit with one pinned toolchain and compares them with Action 0.6.1, which runs CLI 0.6.0. Its images are byte for byte the ones in this lab. [Pull request 1](https://github.com/itainover-create/fw-mem-guard-pr-demo/pull/1) uses `%.1f`. The check reports:
+
+```text
+FW Mem Guard: EXCEEDED Flash growth, region FLASH: actual 13,468 B, limit 4,096 B, over by 9,372 B
+```
+
+## See the blocked merge
+
+A failed check does not block a merge by itself. In the demo a [branch rule](https://github.com/itainover-create/fw-mem-guard-pr-demo/rules) requires the `firmware-budget` check on `main`, with nobody on the bypass list. When we asked GitHub to merge pull request 1 anyway, it refused: `Required status check "firmware-budget" is failing.`
+
+## See the passing fix
+
+[Pull request 2](https://github.com/itainover-create/fw-mem-guard-pr-demo/pull/2) prints the same text from integer tenths. It adds 32 bytes, the check passes and GitHub reports it as ready to merge. [Evidence record](https://itainover-create.github.io/fw-mem-guard/pr-demo-evidence.json).
+
+Use a budget from the base commit, pin the Action to a full commit and verify the CLI archive by checksum. Warning mode reports a breach without failing the job.
+
+## Earlier local check with Action 0.6.0
+
+This result is older than the demo and is kept unchanged. Action [v0.6.0](https://github.com/itainover-create/fw-mem-guard-action/releases/tag/v0.6.0) at commit `9291686847e87bbc8c66e5fb3973c3cc39b029c3`, with the Linux CLI from [release v0.6.0](https://github.com/itainover-create/fw-mem-guard/releases/tag/v0.6.0), SHA-256 `446158f79173cfaa78f77691c5cee55bcf4bc145a5ff8908816ac4b8a382ca13`. Run locally on the three images, strict mode ended with exit 2 for the floating formatter and 0 for the other two. Warning mode ended with 0 for all three and still reported CLI exit 2 for the floating formatter.
 
 **Two Flash numbers.** The Action's job summary lists allocated section bytes, so it shows a FLASH change of 13,420 bytes. The budget uses the occupied extent, which grew by 13,468 bytes.
 
