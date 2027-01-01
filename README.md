@@ -18,6 +18,10 @@
 
 [`flash-cost/`](flash-cost/README.md) builds 24 small programs twice, with one line and without it, and lets the linker report the difference. For example, `assert(v > 0)` adds 4,412 B with newlib-nano. One static object inside a C++ function adds 80,880 B with the default library and 56 B with newlib-nano. [Full table and explanations](https://itainover-create.github.io/fw-mem-guard/flash-cost-of-one-line.html). Unlike the labs, this one needs an Arm GNU toolchain and Node.js.
 
+## A link that passes although the firmware does not fit
+
+[`unreported-overflow/`](unreported-overflow/README.md) links one program with three linker scripts. With `.data : AT (__etext)`, as in Arm's CMSIS 5 template, the linker reports 90% Flash use for an image that is 624 B too large. Two small changes to the script make it stop. The [guide](https://itainover-create.github.io/fw-mem-guard/flash-overflow-not-reported.html) shows how to check yours.
+
 ## How each lab works
 
 1. **The challenge.** A change that links and looks harmless.

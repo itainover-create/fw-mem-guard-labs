@@ -1,0 +1,10 @@
+arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627
+FITS address.ld: link passed, linker says 2696 B (65.82%) of 4096 B, image 3720 B
+FITS region.ld: link passed, linker says 3720 B (90.82%) of 4096 B, image 3720 B
+FITS assert.ld: link passed, linker says 2696 B (65.82%) of 4096 B, image 3720 B
+TOO_LARGE address.ld: link passed, linker says 3696 B (90.23%) of 4096 B, image 4720 B
+TOO_LARGE region.ld: link stopped, linker says 4720 B (115.23%) of 4096 B, image none
+    region `FLASH' overflowed by 624 bytes
+TOO_LARGE assert.ld: link stopped, linker says 3696 B (90.23%) of 4096 B, image none
+    region FLASH overflowed with .data
+FITS: the three images are identical
