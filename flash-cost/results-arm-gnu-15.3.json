@@ -391,6 +391,28 @@
     "flash_cost": 16036,
     "ram_cost": 1992
    }
+  },
+  {
+   "id": "throw-mixed",
+   "line": "with --specs=nano.specs and -l:libstdc++.a",
+   "note": "the small C library and the default C++ library",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 50256,
+    "flash_cost": 50116,
+    "ram_cost": 480
+   }
+  },
+  {
+   "id": "throw-mixed-handler",
+   "line": "the same, with an empty __verbose_terminate_handler",
+   "note": "the small C library and the default C++ library",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 11332,
+    "flash_cost": 11192,
+    "ram_cost": 456
+   }
   }
  ]
 }

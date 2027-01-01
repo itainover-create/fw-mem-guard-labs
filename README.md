@@ -1,5 +1,13 @@
 # Firmware memory labs: code-review exercises for Flash and RAM budgets
 
+## C memory experiments without an extension
+
+- [Measure structure padding with a C11 compiler](c-memory/README.md)
+- [Follow a table from Flash to SRAM](c-memory/const-sram.md)
+- [Compare two ways to print one decimal digit](c-memory/printf-flash.md)
+
+Extract the [current archive](https://github.com/itainover-create/fw-mem-guard-labs/archive/refs/heads/main.zip) and run `python3 -I c-memory/inspect.py` from the top directory to measure both firmware experiments. The script reads six ELF files without running them. The older pinned archive below contains the original firmware exercises.
+
 ## Three changes that link. Which would you approve?
 
 | Review | Measured surprise | What would you change? |
@@ -16,7 +24,23 @@
 
 ## What does one line cost in Flash?
 
-[`flash-cost/`](flash-cost/README.md) builds 24 small programs twice, with one line and without it, and lets the linker report the difference. For example, `assert(v > 0)` adds 4,412 B with newlib-nano. One static object inside a C++ function adds 80,880 B with the default library and 56 B with newlib-nano. [Full table and explanations](https://itainover-create.github.io/fw-mem-guard/flash-cost-of-one-line.html). Unlike the labs, this one needs an Arm GNU toolchain and Node.js.
+[`flash-cost/`](flash-cost/README.md) builds 26 small programs twice, with one line and without it, and lets the linker report the difference. For example, `assert(v > 0)` adds 4,412 B with newlib-nano. One static object inside a C++ function adds 80,880 B with the default library and 56 B with newlib-nano. [Full table and explanations](https://itainover-create.github.io/fw-mem-guard/flash-cost-of-one-line.html). Unlike the labs, this one needs an Arm GNU toolchain and Node.js.
+
+## What does one line take in RAM?
+
+[`ram-cost/`](ram-cost/README.md) runs one line at a time in the QEMU emulator and measures static variables, heap and stack. One `printf` with newlib-nano takes 428 B of static data, 1,032 B of heap and 336 B of stack. The [guide](https://itainover-create.github.io/fw-mem-guard/region-ram-overflowed.html) helps when RAM is full.
+
+## Linker errors and their fixes
+
+[`linker-errors/`](linker-errors/README.md) makes GNU ld print its messages on purpose: 86 small programs, each with one mistake and its fix, linked with 13 toolchains. [Browse the GNU ld guide](https://itainover-create.github.io/fw-mem-guard/arm-gcc-linker-errors.html) to see what each message means.
+
+## Mistakes in the linker script that the linker does not report
+
+[`linker-script-mistakes/`](linker-script-mistakes/README.md) has 22 mistakes in a linker script. Each one links, and the lab runs the program in the emulator to show what goes wrong, with 13 toolchains. [Use the editor checks](https://itainover-create.github.io/fw-mem-guard/linker-script-checker.html) to look for them.
+
+## Several lines together
+
+[`cost-calculator/`](cost-calculator/README.md) measures 52 lines of C and C++ on five Cortex-M cores with 13 toolchains, and which library code they share. The [calculator](https://itainover-create.github.io/fw-mem-guard/flash-ram-cost-calculator.html) adds up the lines that you choose.
 
 ## A link that passes although the firmware does not fit
 

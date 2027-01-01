@@ -1,0 +1,71 @@
+{
+ "cmake": "cmake version 3.31.6",
+ "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+ "system": "linux",
+ "rows": [
+  {
+   "id": "no toolchain file",
+   "expected": false,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "exit.c:65:(.text+0x28): undefined reference to `_exit'",
+    "sbrkr.c:51:(.text+0x18): undefined reference to `_sbrk'",
+    "writer.c:49:(.text+0x24): undefined reference to `_write'",
+    "closer.c:47:(.text+0x18): undefined reference to `_close'",
+    "lseekr.c:49:(.text+0x24): undefined reference to `_lseek'",
+    "readr.c:49:(.text+0x24): undefined reference to `_read'",
+    "collect2: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "CMAKE_SYSTEM_NAME Generic",
+   "expected": false,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "exit.c:65:(.text+0x28): undefined reference to `_exit'",
+    "sbrkr.c:51:(.text+0x18): undefined reference to `_sbrk'",
+    "writer.c:49:(.text+0x24): undefined reference to `_write'",
+    "closer.c:47:(.text+0x18): undefined reference to `_close'",
+    "lseekr.c:49:(.text+0x24): undefined reference to `_lseek'",
+    "readr.c:49:(.text+0x24): undefined reference to `_read'",
+    "collect2: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "and CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY",
+   "expected": true,
+   "passed": true,
+   "text": [
+    "-- Configuring done"
+   ]
+  },
+  {
+   "id": "the toolchain file, in the folder of the first try",
+   "expected": null,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "exit.c:65:(.text+0x28): undefined reference to `_exit'",
+    "sbrkr.c:51:(.text+0x18): undefined reference to `_sbrk'",
+    "writer.c:49:(.text+0x24): undefined reference to `_write'",
+    "closer.c:47:(.text+0x18): undefined reference to `_close'",
+    "lseekr.c:49:(.text+0x24): undefined reference to `_lseek'",
+    "readr.c:49:(.text+0x24): undefined reference to `_read'",
+    "collect2: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "the toolchain file, with --fresh",
+   "expected": true,
+   "passed": true,
+   "text": [
+    "-- Configuring done"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "cmake": "cmake version 4.3.1",
+ "compiler": "arm-none-eabi-gcc.exe (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627",
+ "system": "win32",
+ "rows": [
+  {
+   "id": "no toolchain file",
+   "expected": false,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "ld.exe: unrecognized option '--major-image-version'",
+    "collect2.exe: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "CMAKE_SYSTEM_NAME Generic",
+   "expected": false,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "exit.c:(.text.exit+0x28): undefined reference to `_exit'",
+    "closer.c:(.text._close_r+0x18): undefined reference to `_close'",
+    "lseekr.c:(.text._lseek_r+0x24): undefined reference to `_lseek'",
+    "readr.c:(.text._read_r+0x24): undefined reference to `_read'",
+    "writer.c:(.text._write_r+0x24): undefined reference to `_write'",
+    "sbrkr.c:(.text._sbrk_r+0x18): undefined reference to `_sbrk'",
+    "collect2.exe: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "and CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY",
+   "expected": true,
+   "passed": true,
+   "text": [
+    "-- Configuring done"
+   ]
+  },
+  {
+   "id": "the toolchain file, in the folder of the first try",
+   "expected": null,
+   "passed": false,
+   "text": [
+    "-- Configuring incomplete, errors occurred!",
+    "is not able to compile a simple test program.",
+    "ld.exe: unrecognized option '--major-image-version'",
+    "collect2.exe: error: ld returned 1 exit status"
+   ]
+  },
+  {
+   "id": "the toolchain file, with --fresh",
+   "expected": true,
+   "passed": true,
+   "text": [
+    "-- Configuring done"
+   ]
+  }
+ ]
+}

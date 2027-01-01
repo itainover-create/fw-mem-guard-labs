@@ -1,0 +1,362 @@
+{
+ "compiler": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+ "linker": "GNU ld (2.40-2+18+b1) 2.40",
+ "option": "-Wl,--no-warnings",
+ "results": [
+  {
+   "id": "flash-overflow",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "ram-overflow",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "heap-stack",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "ram-with-stack",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "location-backwards",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "absurd-overflow",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "not-within",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "region-not-declared",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "vma-overlap",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "lma-overlap",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "prel31",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-syscalls",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-syscalls-full",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "exit-only",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-end",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "libc-init-array",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-init",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "dso-handle",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "gcc-for-cpp",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "unwind",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "vtable",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "extern-c",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "plain-undefined",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "c-inline",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "several",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "library-order",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "libm",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "libgcc",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "memcpy",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-main",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "script-symbol",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "exidx-symbol",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "stack-protector",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "atomic-m0",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "atomic-64",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "variable-in-header",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "handler-twice",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-script",
+   "kind": "error",
+   "result": "stops without the reason"
+  },
+  {
+   "id": "script-syntax",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "library-not-found",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "script-without-t",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "entry",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "entry-no-gc",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "entry-default",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "not-a-library",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "host-object",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "lto-plugin",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "vfp-library",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "vfp-link-flags",
+   "kind": "error",
+   "result": "links and says why"
+  },
+  {
+   "id": "profiles",
+   "kind": "error",
+   "result": "links and says why"
+  },
+  {
+   "id": "wchar",
+   "kind": "warning",
+   "result": "still printed"
+  },
+  {
+   "id": "enums",
+   "kind": "warning",
+   "result": "still printed"
+  },
+  {
+   "id": "windows-option",
+   "kind": "error",
+   "result": "stops and says why"
+  },
+  {
+   "id": "mac-option",
+   "kind": "error",
+   "result": "stops and says why"
+  },
+  {
+   "id": "executable-as-input",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-map-folder",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "no-output-folder",
+   "kind": "error",
+   "result": "stops without the reason"
+  },
+  {
+   "id": "folder-as-script",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "script-twice",
+   "kind": "error",
+   "result": "stops without the reason"
+  },
+  {
+   "id": "no-index",
+   "kind": "error",
+   "result": "stops without the reason"
+  },
+  {
+   "id": "l-with-file-name",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "lto-compiler-error",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "older-newlib",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "sketch",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "register-name",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "template",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "size-changed",
+   "kind": "warning",
+   "result": "still printed"
+  },
+  {
+   "id": "overflow-and-overlap",
+   "kind": "error",
+   "result": "links without the message"
+  },
+  {
+   "id": "exec-stack",
+   "kind": "warning",
+   "result": "still printed"
+  },
+  {
+   "id": "orphan",
+   "kind": "warning",
+   "result": "hidden"
+  },
+  {
+   "id": "discarded",
+   "kind": "error",
+   "result": "links without the message"
+  }
+ ]
+}

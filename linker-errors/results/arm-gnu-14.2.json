@@ -1,0 +1,1378 @@
+{
+ "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+ "linker": "GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119",
+ "results": [
+  {
+   "id": "flash-overflow",
+   "passed": false,
+   "text": "ld: firmware.elf section `.rodata' will not fit in region `FLASH'\nld: region `FLASH' overflowed by 3648 bytes\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller table",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "ram-overflow",
+   "passed": false,
+   "text": "ld: firmware.elf section `.bss' will not fit in region `RAM'\nld: region `RAM' overflowed by 5152 bytes\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller buffer",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "heap-stack",
+   "passed": false,
+   "text": "ld: firmware.elf section `._user_heap_stack' will not fit in region `RAM'\nld: region `RAM' overflowed by 152 bytes\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller reservation",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "ram-with-stack",
+   "passed": false,
+   "text": "ld: region RAM overflowed with stack\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller buffer",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "location-backwards",
+   "passed": false,
+   "text": "ld: link.ld:19 cannot move location counter backwards (from 20000dac to 20000c00)\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller buffer",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "absurd-overflow",
+   "passed": false,
+   "text": "ld: firmware.elf section `.heap_stack' will not fit in region `RAM'\nld: region `RAM' overflowed by 536869888 bytes\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "a size",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "not-within",
+   "passed": false,
+   "text": "ld: address 0x10000040 of firmware.elf section `.ccm' is not within region `RAM'\nld: address 0x10000040 of firmware.elf section `.ccm' is not within region `RAM'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "its own region",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "region-not-declared",
+   "passed": true,
+   "text": "ld: link.ld:21: warning: memory region `CCMRAM' not declared\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "declare it",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-memory-region",
+   "passed": true,
+   "text": "\nfirmware.elf:     file format elf32-littlearm\n\nSections:\nIdx Name          Size      VMA       LMA       File off  Algn\n  0 .config       00000008  00000000  00000000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .isr_vector   00000008  08000000  08000000  00002000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .text         0000001c  08000008  08000008  00002008  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n  3 ._user_heap_stack 00000600  20000000  08000024  00003000  2**0\n                  ALLOC\n  4 .comment      00000045  00000000  00000000  00002024  2**0\n                  CONTENTS, READONLY\n  5 .ARM.attributes 00000034  00000000  00000000  00002069  2**0\n                  CONTENTS, READONLY\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "add >FLASH",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "vma-overlap",
+   "passed": false,
+   "text": "ld: section .shared VMA [20000100,200001ff] overlaps section .data VMA [20000000,200003e7]\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "regions that do not share addresses",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "same-start",
+   "passed": true,
+   "text": "\nfirmware.elf:     file format elf32-littlearm\n\nSections:\nIdx Name          Size      VMA       LMA       File off  Algn\n  0 .isr_vector   00000008  08000000  08000000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .text         00000018  08000008  08000008  00001008  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n  2 .data         000003e8  20000000  08000020  00002000  2**0\n                  CONTENTS, ALLOC, LOAD, DATA\n  3 ._user_heap_stack 00000600  200003e8  08000408  000033e8  2**0\n                  ALLOC\n  4 .shared       00000100  20000000  08000408  00003000  2**0\n                  CONTENTS, ALLOC, LOAD, DATA\n  5 .comment      00000045  00000000  00000000  00003100  2**0\n                  CONTENTS, READONLY\n  6 .ARM.attributes 00000034  00000000  00000000  00003145  2**0\n                  CONTENTS, READONLY\n",
+   "missing": [],
+   "fixes": []
+  },
+  {
+   "id": "lma-overlap",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: section .ARM.extab.text._Z1fi LMA [08002140,0800214b] overlaps section .data LMA [08002140,0800219b]\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "list .ARM.exidx, AT> FLASH",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "prel31",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nmain.o:(.ARM.exidx.qspi+0x0): relocation truncated to fit: R_ARM_PREL31 against `.qspi'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "no unwind tables for that code",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "thm-call",
+   "passed": true,
+   "text": "ld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [
+    "/fast/"
+   ],
+   "fixes": [
+    {
+     "id": ".type",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ],
+   "silent": "ld 2.40 and earlier: the call becomes a BLX, which a Cortex-M cannot run"
+  },
+  {
+   "id": "no-syscalls",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): undefined reference to `_close'\nld: libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0xe): undefined reference to `_fstat'\nld: libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): undefined reference to `_isatty'\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): undefined reference to `_lseek'\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): undefined reference to `_read'\nld: libc_nano.a(libc_a-sbrkr.o): in function `_sbrk_r':\nsbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): undefined reference to `_write'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "--specs=nosys.specs",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "no-syscalls-full",
+   "passed": false,
+   "text": "ld: libc.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): undefined reference to `_close'\nld: libc.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x14): undefined reference to `_lseek'\nld: libc.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x14): undefined reference to `_read'\nld: libc.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x14): undefined reference to `_write'\nld: libc.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0x12): undefined reference to `_fstat'\nld: libc.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): undefined reference to `_isatty'\nld: libc.a(libc_a-sbrkr.o): in function `_sbrk_r':\nsbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "--specs=nosys.specs",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "exit-only",
+   "passed": false,
+   "text": "ld: libc.a(libc_a-exit.o): in function `exit':\nexit.c:(.text.exit+0x14): undefined reference to `_exit'\nld: libc.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): undefined reference to `_close'\nld: libc.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x14): undefined reference to `_lseek'\nld: libc.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x14): undefined reference to `_read'\nld: libc.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x14): undefined reference to `_write'\nld: libc.a(libc_a-sbrkr.o): in function `_sbrk_r':\nsbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "--specs=nosys.specs",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    },
+    {
+     "id": "own startup file and script",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "not-implemented-unused",
+   "passed": true,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-nostartfiles",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "own system calls",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "not-implemented",
+   "passed": true,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0xe): warning: _fstat is not implemented and will always fail\nld: libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "own system calls",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-end",
+   "passed": false,
+   "text": "ld: libnosys.a(sbrk.o): in function `_sbrk':\nsbrk.c:(.text._sbrk+0x18): undefined reference to `end'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "define end",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "libc-init-array",
+   "passed": false,
+   "text": "ld: start.o: in function `Reset_Handler':\nstart.c:(.text.Reset_Handler+0x2): undefined reference to `__libc_init_array'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "without -nostdlib",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "no-init",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-init.o): in function `__libc_init_array':\ninit.c:(.text.__libc_init_array+0x10): undefined reference to `_init'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "without -nostartfiles",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    },
+    {
+     "id": "empty _init",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "dso-handle",
+   "passed": false,
+   "text": "ld: main.o: in function `_GLOBAL__sub_I_v':\nmain.cpp:(.text.startup._GLOBAL__sub_I_v+0x18): undefined reference to `__dso_handle'\nld: firmware.elf: hidden symbol `__dso_handle' isn't defined\nld: final link failed: bad value\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "without -nostartfiles",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    },
+    {
+     "id": "define it",
+     "passed": true,
+     "quiet": true,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "gcc-for-cpp",
+   "passed": false,
+   "text": "ld: main.o: in function `B::~B()':\nmain.cpp:(.text._ZN1BD0Ev[_ZN1BD5Ev]+0x6): undefined reference to `operator delete(void*, unsigned int)'\nld: main.o: in function `main':\nmain.cpp:(.text.startup.main+0x4): undefined reference to `operator new(unsigned int)'\nld: main.cpp:(.text.startup.main+0x22): undefined reference to `__cxa_end_cleanup'\nld: main.cpp:(.text.startup.main+0x26): undefined reference to `__cxa_begin_catch'\nld: main.cpp:(.text.startup.main+0x2c): undefined reference to `__cxa_end_catch'\nld: main.o:(.ARM.extab.text.startup.main+0x0): undefined reference to `__gxx_personality_v0'\nld: main.o:(.ARM.extab.text.startup.main+0x1c): undefined reference to `typeinfo for int'\nld: main.o:(.rodata._ZTI1A[_ZTI1A]+0x0): undefined reference to `vtable for __cxxabiv1::__class_type_info'\nld: main.o:(.rodata._ZTI1B[_ZTI1B]+0x0): undefined reference to `vtable for __cxxabiv1::__si_class_type_info'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "link with g++",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "unwind",
+   "passed": false,
+   "text": "ld: main.o:(.ARM.exidx.text.startup.main+0x0): undefined reference to `__aeabi_unwind_cpp_pr0'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-lgcc",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    },
+    {
+     "id": "-fno-exceptions -fno-unwind-tables",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "vtable",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: main.o: in function `main':\nmain.cpp:(.text.startup.main+0x1c): undefined reference to `vtable for Driver'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "define start()",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "extern-c",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.cpp:(.text.startup.main+0x2): undefined reference to `read_sensor(int)'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "extern \"C\"",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "plain-undefined",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0x2): undefined reference to `read_sensor'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "add the file",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "c-inline",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.main+0x6): undefined reference to `read_sensor'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "static inline",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "several",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0xe): warning: _fstat is not implemented and will always fail\nld: libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\nld: firmware.elf section `.rodata' will not fit in region `FLASH'\nld: region `FLASH' overflowed by 3708 bytes\nld: main.o: in function `main':\nmain.c:(.text.startup.main+0x4): undefined reference to `read_sensor'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "add the file, a smaller table",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "library-order",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0x2): undefined reference to `read_sensor'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "library last",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "libm",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0x8): undefined reference to `sinf'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-lm at the end",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "libgcc",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0xa): undefined reference to `__aeabi_uidiv'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-lgcc",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "memcpy",
+   "passed": false,
+   "text": "ld: main.o: in function `copy':\nmain.c:(.text.copy+0x6): undefined reference to `memcpy'\nld: main.o: in function `clear':\nmain.c:(.text.clear+0x8): undefined reference to `memset'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-lc",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-main",
+   "passed": false,
+   "text": "ld: start.o: in function `Reset_Handler':\nstart.c:(.text.Reset_Handler+0x2): undefined reference to `main'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "define main",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "script-symbol",
+   "passed": false,
+   "text": "ld: start.o: in function `Reset_Handler':\nstart.c:(.text.Reset_Handler+0x1c): undefined reference to `_sidata'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "define it in the script",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "exidx-symbol",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: libgcc.a(unwind-arm.o): in function `get_eit_entry':\nunwind-arm.c:(.text.get_eit_entry+0x90): undefined reference to `__exidx_start'\nld: unwind-arm.c:(.text.get_eit_entry+0x94): undefined reference to `__exidx_end'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "define them",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "stack-protector",
+   "passed": false,
+   "text": "ld: start.o: in function `Reset_Handler':\nstart.c:(.text.Reset_Handler+0x14): undefined reference to `__stack_chk_guard'\nld: main.o: in function `main':\nmain.c:(.text.startup.main+0x38): undefined reference to `__stack_chk_fail'\nld: main.c:(.text.startup.main+0x44): undefined reference to `__stack_chk_guard'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "link the C library",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "atomic-m0",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0x8): undefined reference to `__atomic_fetch_add_4'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "own function",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "atomic-64",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0xc): undefined reference to `__atomic_fetch_add_8'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "own function",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "32-bit variable",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "variable-in-header",
+   "passed": false,
+   "text": "ld: motor.o:(.bss.speed+0x0): multiple definition of `speed'; main.o:(.bss.speed+0x0): first defined here\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "extern in the header",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "-fcommon",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "handler-twice",
+   "passed": false,
+   "text": "ld: port.o: in function `SysTick_Handler':\nport.c:(.text.SysTick_Handler+0x0): multiple definition of `SysTick_Handler'; main.o:main.c:(.text.SysTick_Handler+0x0): first defined here\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "keep one",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "cannot-find-lc",
+   "passed": false,
+   "text": "ld: cannot find -lc: file format not recognized\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "link with gcc",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "no-script",
+   "passed": false,
+   "text": "ld: cannot open linker script file missing.ld: No such file or directory\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "right path",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "script-syntax",
+   "passed": false,
+   "text": "ld: link.ld:8: syntax error\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "semicolon",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "library-not-found",
+   "passed": false,
+   "text": "ld: cannot find -lsensor: No such file or directory\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-L.",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "-l:sensor.a",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "script-without-t",
+   "passed": true,
+   "text": "ld: warning: link.ld contains output sections; did you forget -T?\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-T",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "entry",
+   "passed": true,
+   "text": "Memory region         Used Size  Region Size  %age Used\n           FLASH:           0 B       256 KB      0.00%\n             RAM:        1536 B        64 KB      2.34%\nld: warning: cannot find entry symbol Reset_Handler; not setting start address\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "link the startup file",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "entry-no-gc",
+   "passed": true,
+   "text": "ld: warning: cannot find entry symbol Reset_Handler; defaulting to 08000000\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "link the startup file",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "entry-default",
+   "passed": true,
+   "text": "ld: warning: cannot find entry symbol _start; defaulting to 00008000\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-T link.ld",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "not-a-library",
+   "passed": false,
+   "text": "ld: libdsp.a: file format not recognized; treating as linker script\nld: libdsp.a:1: syntax error\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "the real library",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "host-object",
+   "passed": false,
+   "text": "util.o: file not recognized: file format not recognized\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "compile with the cross compiler",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "lto-plugin",
+   "passed": false,
+   "text": "ld: cc.......ltrans0.ltrans.o: in function `Reset_Handler':\n<artificial>:(.text.Reset_Handler+0x4): undefined reference to `read_sensor'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "gcc-ar",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "vfp-library",
+   "passed": false,
+   "text": "ld: error: firmware.elf uses VFP register arguments, libfilter.a(filter.o) does not\nld: failed to merge target specific data of file libfilter.a(filter.o)\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "same -mfloat-abi everywhere",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "vfp-link-flags",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0xe): warning: _fstat is not implemented and will always fail\nld: libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-puts.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-puts.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-wbuf.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-wbuf.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-wsetup.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-wsetup.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-impure.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-impure.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-lock.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-lock.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-freer.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-freer.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-mallocr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-mallocr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-mlock.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-mlock.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-fflush.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-fflush.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-findfp.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-findfp.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-fwalk.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-fwalk.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-makebuf.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-makebuf.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-stdio.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-stdio.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-memset.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-memset.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-closer.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-closer.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-reent.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-reent.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-fstatr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-fstatr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-isattyr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-isattyr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-lseekr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-lseekr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-readr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-readr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-sbrkr.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-sbrkr.o)\nld: error: firmware.elf uses VFP register arguments, libc_nano.a(libc_a-writer.o) does not\nld: failed to merge target specific data of file libc_nano.a(libc_a-writer.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(close.o) does not\nld: failed to merge target specific data of file libnosys.a(close.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(fstat.o) does not\nld: failed to merge target specific data of file libnosys.a(fstat.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(isatty.o) does not\nld: failed to merge target specific data of file libnosys.a(isatty.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(lseek.o) does not\nld: failed to merge target specific data of file libnosys.a(lseek.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(read.o) does not\nld: failed to merge target specific data of file libnosys.a(read.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(sbrk.o) does not\nld: failed to merge target specific data of file libnosys.a(sbrk.o)\nld: error: firmware.elf uses VFP register arguments, libnosys.a(write.o) does not\nld: failed to merge target specific data of file libnosys.a(write.o)\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "the same CPU options when linking",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "profiles",
+   "passed": false,
+   "text": "ld: error: firmware.elf uses VFP register arguments, filter.o does not\nld: error: filter.o: conflicting architecture profiles A/M\nld: failed to merge target specific data of file filter.o\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "same CPU",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "wchar",
+   "passed": true,
+   "text": "ld: warning: text.o uses 2-byte wchar_t yet the output is to use 4-byte wchar_t; use of wchar_t values across objects may fail\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "same option",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "silence",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "enums",
+   "passed": true,
+   "text": "ld: warning: mode.o uses 32-bit enums yet the output is to use variable-size enums; use of enum values across objects may fail\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "same option",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "silence",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "arm-state",
+   "passed": true,
+   "text": "",
+   "missing": [
+    "/fast/"
+   ],
+   "fixes": [
+    {
+     "id": ".type",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ],
+   "silent": "ld 2.40 and earlier: in the same region the call is still right"
+  },
+  {
+   "id": "windows-option",
+   "passed": false,
+   "text": "ld: unrecognized option '--major-image-version'\nld: use the --help option for usage information\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "without them",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "mac-option",
+   "passed": false,
+   "text": "ld: Error: unable to disambiguate: -search_paths_first (did you mean --search_paths_first ?)\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "without it",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "new-option",
+   "passed": true,
+   "text": "",
+   "missing": [
+    "/unrecognized option '--no-warn-rwx-segments'/"
+   ],
+   "fixes": [
+    {
+     "id": "without it",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ],
+   "silent": "ld 2.39 and newer have this option"
+  },
+  {
+   "id": "executable-as-input",
+   "passed": false,
+   "text": "ld: boot.elf: in function `Reset_Handler':\n(.text+0x0): multiple definition of `Reset_Handler'; start.o:start.c:(.text.Reset_Handler+0x0): first defined here\nld: boot.elf: in function `main':\n(.text+0xc): multiple definition of `main'; main.o:main.c:(.text.startup.main+0x0): first defined here\nld: boot.elf:(.isr_vector+0x0): multiple definition of `vectors'; start.o:(.isr_vector+0x0): first defined here\nld: cannot use executable file 'boot.elf' as input to a link\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "--just-symbols",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-map-folder",
+   "passed": false,
+   "text": "ld: cannot open map file firmware.map: No such file or directory\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "make the folder",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-output-folder",
+   "passed": false,
+   "text": "ld: cannot open output file firmware.elf: No such file or directory\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "make the folder",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "folder-as-script",
+   "passed": false,
+   "text": "ld: read in flex scanner failed\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "the name of the file",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "script-twice",
+   "passed": false,
+   "text": "ld: error: linker script file 'link.ld' appears multiple times\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "once",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "no-index",
+   "passed": false,
+   "text": "ld: libfilter.a: error adding symbols: archive has no index; run ranlib to add one\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "ranlib",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "l-with-file-name",
+   "passed": false,
+   "text": "ld: cannot find -llibfilter.a: No such file or directory\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-lfilter",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "-l:libfilter.a",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "lto-compiler-error",
+   "passed": false,
+   "text": "cc.......s: Assembler messages:\ncc.......s:33: Error: bad instruction `move r0,#1'\nlto-wrapper: fatal error: arm-none-eabi-gcc returned 1 exit status\ncompilation terminated.\nld: error: lto-wrapper failed\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "the right instruction",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "older-newlib",
+   "passed": false,
+   "text": "ld: text.o: in function `is_number':\ntext.c:(.text.is_number+0x4): undefined reference to `__locale_ctype_ptr'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "compile it again",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "wide-functions",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-openr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':\nfstatr.c:(.text._fstat_r+0xe): warning: _fstat is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':\nisattyr.c:(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-openr.o): in function `_open_r':\nopenr.c:(.text._open_r+0x10): warning: _open is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::overflow(unsigned int)':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE8overflowEj[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE8overflowEj]+0x10): undefined reference to `putwc'\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::xsputn(wchar_t const*, int)':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE6xsputnEPKwi[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE6xsputnEPKwi]+0x18): undefined reference to `putwc'\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::uflow()':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE5uflowEv[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE5uflowEv]+0x6): undefined reference to `getwc'\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::xsgetn(wchar_t*, int)':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE6xsgetnEPwi[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE6xsgetnEPwi]+0x10): undefined reference to `getwc'\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::underflow()':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9underflowEv[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9underflowEv]+0x6): undefined reference to `getwc'\nld: ext11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9underflowEv[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9underflowEv]+0x10): undefined reference to `ungetwc'\nld: libstdc++_nano.a(ext11-inst.o): in function `__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::pbackfail(unsigned int)':\next11-inst.cc:(.text._ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9pbackfailEj[_ZN9__gnu_cxx18stdio_sync_filebufIwSt11char_traitsIwEE9pbackfailEj]+0x12): undefined reference to `ungetwc'\nld: libc_nano.a(libc_a-wcsftime.o): in function `__strftime.isra.0':\nwcsftime.c:(.text.__strftime.isra.0+0x324): undefined reference to `swprintf'\nld: wcsftime.c:(.text.__strftime.isra.0+0x394): undefined reference to `swprintf'\nld: wcsftime.c:(.text.__strftime.isra.0+0x3e8): undefined reference to `swprintf'\nld: wcsftime.c:(.text.__strftime.isra.0+0x512): undefined reference to `swprintf'\nld: wcsftime.c:(.text.__strftime.isra.0+0x74e): undefined reference to `swprintf'\nld: libc_nano.a(libc_a-wcsftime.o):wcsftime.c:(.text.__strftime.isra.0+0x886): more undefined references to `swprintf' follow\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "printf",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    },
+    {
+     "id": "the standard C library",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "sketch",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: main.o: in function `main':\nmain.cpp:(.text.startup.main+0x2): undefined reference to `setup()'\nld: main.cpp:(.text.startup.main+0x6): undefined reference to `loop()'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "add the sketch",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "register-name",
+   "passed": false,
+   "text": "ld: main.o: in function `main':\nmain.c:(.text.startup.main+0x4): undefined reference to `r3'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "a register",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\nld: main.o: in function `main':\nmain.cpp:(.text.startup.main+0x8): undefined reference to `List<char, 8>::add(char)'\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "body in the header",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "size-changed",
+   "passed": true,
+   "text": "ld: warning: size of symbol `settings' changed from 16 in old.o to 24 in new.o\nld: warning: NOTE: size discrepancies can cause real problems.  Investigation is advised.\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "extern",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "overflow-and-overlap",
+   "passed": false,
+   "text": "ld: firmware.elf section `.data' will not fit in region `RAM'\nld: section .shared VMA [20001000,200010ff] overlaps section .data VMA [20000000,20001387]\nld: region `RAM' overflowed by 2440 bytes\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "smaller array",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "exec-stack",
+   "passed": true,
+   "text": "ld: warning: main.o: missing .note.GNU-stack section implies executable stack\nld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "-z noexecstack",
+     "passed": true,
+     "quiet": true,
+     "same": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "rwx-empty",
+   "passed": true,
+   "text": "ld: libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-closer.o): in function `_close_r':\ncloser.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail\nld: libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':\nlseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail\nld: libc_nano.a(libc_a-readr.o): in function `_read_r':\nreadr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail\nld: libc_nano.a(libc_a-writer.o): in function `_write_r':\nwriter.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail\nld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "(READONLY)",
+     "passed": true,
+     "quiet": false,
+     "same": true,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "rwx",
+   "passed": true,
+   "text": "ld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "(READONLY)",
+     "passed": true,
+     "quiet": true,
+     "same": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "--no-warn-rwx-segments",
+     "passed": true,
+     "quiet": true,
+     "same": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "rwx-ramfunc",
+   "passed": true,
+   "text": "ld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "a section of its own",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    },
+    {
+     "id": "--no-warn-rwx-segments",
+     "passed": true,
+     "quiet": true,
+     "same": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "rwx-variable",
+   "passed": true,
+   "text": "ld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "const",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "rwx-one-region",
+   "passed": true,
+   "text": "ld: warning: firmware.elf has a LOAD segment with RWX permissions\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "--no-warn-rwx-segments",
+     "passed": true,
+     "quiet": true,
+     "same": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "orphan",
+   "passed": true,
+   "text": "ld: warning: orphan section `.glue_7' from `linker stubs' being placed in section `.glue_7'\nld: warning: orphan section `.glue_7t' from `linker stubs' being placed in section `.glue_7t'\nld: warning: orphan section `.vfp11_veneer' from `linker stubs' being placed in section `.vfp11_veneer'\nld: warning: orphan section `.v4_bx' from `linker stubs' being placed in section `.v4_bx'\nld: warning: orphan section `.comment' from `start.o' being placed in section `.comment'\nld: warning: orphan section `.ARM.attributes' from `start.o' being placed in section `.ARM.attributes'\nld: warning: orphan section `.iplt' from `start.o' being placed in section `.iplt'\nld: warning: orphan section `.rel.iplt' from `start.o' being placed in section `.rel.dyn'\nld: warning: orphan section `.igot.plt' from `start.o' being placed in section `.igot.plt'\nld: warning: orphan section `.config' from `main.o' being placed in section `.config'\nld: warning: orphan section `.comment' from `main.o' being placed in section `.comment'\nld: warning: orphan section `.ARM.attributes' from `main.o' being placed in section `.ARM.attributes'\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "place it",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "discarded",
+   "passed": false,
+   "text": "ld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account\nld: libc_nano.a(libc_a-signalr.o): in function `_getpid_r':\nsignalr.c:(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail\nld: libc_nano.a(libc_a-signalr.o): in function `_kill_r':\nsignalr.c:(.text._kill_r+0xe): warning: _kill is not implemented and will always fail\n`.ARM.extab.text.unlikely._Z1fi.part.0' referenced in section `.ARM.exidx.text.unlikely._Z1fi.part.0' of main.o: defined in discarded section `.ARM.extab.text.unlikely._Z1fi.part.0' of main.o\n`.ARM.extab.text.startup.main' referenced in section `.ARM.exidx.text.startup.main' of main.o: defined in discarded section `.ARM.extab.text.startup.main' of main.o\n`.ARM.extab.text.__gnu_Unwind_Resume_or_Rethrow' referenced in section `.ARM.exidx.text.__gnu_Unwind_Resume_or_Rethrow' of libgcc.a(unwind-arm.o): defined in discarded section `.ARM.extab.text.__gnu_Unwind_Resume_or_Rethrow' of libgcc.a(unwind-arm.o)\n`.ARM.extab.text._Unwind_GetRegionStart' referenced in section `.ARM.exidx.text._Unwind_GetRegionStart' of libgcc.a(pr-support.o): defined in discarded section `.ARM.extab.text._Unwind_GetRegionStart' of libgcc.a(pr-support.o)\n`.ARM.extab.text._Unwind_GetLanguageSpecificData' referenced in section `.ARM.exidx.text._Unwind_GetLanguageSpecificData' of libgcc.a(pr-support.o): defined in discarded section `.ARM.extab.text._Unwind_GetLanguageSpecificData' of libgcc.a(pr-support.o)\ncollect2: error: ld returned 1 exit status\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "keep it",
+     "passed": true,
+     "quiet": false,
+     "left": []
+    }
+   ]
+  },
+  {
+   "id": "section-type-conflict",
+   "passed": false,
+   "text": "main.c:1:48: error: 'table' causes a section type conflict with 'buffer'\n    1 | __attribute__((section(\".ext_ram\"))) const int table[2] = {1, 2};\n      |                                                ^~~~~\nmain.c:2:42: note: 'buffer' was declared here\n    2 | __attribute__((section(\".ext_ram\"))) int buffer[2] = {1, 2};\n      |                                          ^~~~~~\n",
+   "missing": [],
+   "fixes": [
+    {
+     "id": "two sections",
+     "passed": true,
+     "quiet": true,
+     "left": [],
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

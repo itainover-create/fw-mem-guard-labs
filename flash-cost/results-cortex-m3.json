@@ -1,0 +1,418 @@
+{
+ "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627",
+ "linker": "GNU ld (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 2.45.1.20260126",
+ "options": "-mcpu=cortex-m3 -mthumb -Os -ffunction-sections -fdata-sections -Wl,--gc-sections --specs=nosys.specs",
+ "libraries": {
+  "nano": "--specs=nano.specs",
+  "full": "the default C library"
+ },
+ "results": [
+  {
+   "id": "printf-int",
+   "line": "printf(\"value %d\\n\", v)",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 4052,
+    "flash_cost": 3920,
+    "ram_cost": 424
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 34224,
+    "flash_cost": 33872,
+    "ram_cost": 2560
+   }
+  },
+  {
+   "id": "snprintf-int",
+   "line": "snprintf(t, sizeof t, \"%d\", v)",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 2680,
+    "flash_cost": 2540,
+    "ram_cost": 408
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 34136,
+    "flash_cost": 33776,
+    "ram_cost": 2560
+   }
+  },
+  {
+   "id": "printf-float",
+   "line": "printf(\"value %.1f\\n\", v)",
+   "note": "compared with printf(\"value %d\\n\")",
+   "nano": {
+    "flash_without": 4136,
+    "flash_with": 14644,
+    "flash_cost": 10508,
+    "ram_cost": 368
+   },
+   "full": {
+    "flash_without": 34304,
+    "flash_with": 34232,
+    "flash_cost": -72,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "sscanf-int",
+   "line": "sscanf(t, \"%d\", &x)",
+   "nano": {
+    "flash_without": 148,
+    "flash_with": 3672,
+    "flash_cost": 3524,
+    "ram_cost": 408
+   },
+   "full": {
+    "flash_without": 368,
+    "flash_with": 80956,
+    "flash_cost": 80588,
+    "ram_cost": 2560
+   }
+  },
+  {
+   "id": "strftime",
+   "line": "strftime(t, sizeof t, \"%H:%M\", &now)",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 10860,
+    "flash_cost": 10720,
+    "ram_cost": 552
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 57112,
+    "flash_cost": 56752,
+    "ram_cost": 2680
+   }
+  },
+  {
+   "id": "cout",
+   "line": "std::cout << v",
+   "note": "compared with printf(\"value %d\\n\")",
+   "full": {
+    "flash_without": 34224,
+    "flash_with": 405096,
+    "flash_cost": 370872,
+    "ram_cost": 8520
+   }
+  },
+  {
+   "id": "assert",
+   "line": "assert(v > 0)",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 4384,
+    "flash_cost": 4244,
+    "ram_cost": 424
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 15472,
+    "flash_cost": 15112,
+    "ram_cost": 2552
+   }
+  },
+  {
+   "id": "assert-own",
+   "line": "with your own __assert_func",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 140,
+    "flash_cost": 0,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 360,
+    "flash_cost": 0,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "assert-shared",
+   "line": "in a program that already calls printf",
+   "nano": {
+    "flash_without": 4060,
+    "flash_with": 4440,
+    "flash_cost": 380,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 34232,
+    "flash_with": 34264,
+    "flash_cost": 32,
+    "ram_cost": -8
+   }
+  },
+  {
+   "id": "rand",
+   "line": "rand()",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 4608,
+    "flash_cost": 4476,
+    "ram_cost": 424
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 932,
+    "flash_cost": 580,
+    "ram_cost": 832
+   }
+  },
+  {
+   "id": "xorshift",
+   "line": "a three-line xorshift instead",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 148,
+    "flash_cost": 16,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 368,
+    "flash_cost": 16,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "malloc",
+   "line": "malloc(n) and free(p)",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 824,
+    "flash_cost": 692,
+    "ram_cost": 408
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 4208,
+    "flash_cost": 3856,
+    "ram_cost": 1944
+   }
+  },
+  {
+   "id": "double-mul",
+   "line": "v = v * 1.1",
+   "note": "v is a float; compared with 1.1f",
+   "nano": {
+    "flash_without": 588,
+    "flash_with": 1892,
+    "flash_cost": 1304,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 808,
+    "flash_with": 2112,
+    "flash_cost": 1304,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "double-div",
+   "line": "v = v / 1.1",
+   "note": "v is a float; compared with 1.1f",
+   "nano": {
+    "flash_without": 900,
+    "flash_with": 2356,
+    "flash_cost": 1456,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 1120,
+    "flash_with": 2576,
+    "flash_cost": 1456,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "sinf",
+   "line": "sinf(v)",
+   "nano": {
+    "flash_without": 212,
+    "flash_with": 6120,
+    "flash_cost": 5908,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 432,
+    "flash_with": 6340,
+    "flash_cost": 5908,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "sin",
+   "line": "sin(v)",
+   "note": "compared with sinf(v)",
+   "nano": {
+    "flash_without": 6120,
+    "flash_with": 7520,
+    "flash_cost": 1400,
+    "ram_cost": 0
+   },
+   "full": {
+    "flash_without": 6340,
+    "flash_with": 7744,
+    "flash_cost": 1404,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "static-local",
+   "line": "static S s; inside a function",
+   "note": "compared with a global S",
+   "nano": {
+    "flash_without": 156,
+    "flash_with": 212,
+    "flash_cost": 56,
+    "ram_cost": 8
+   },
+   "full": {
+    "flash_without": 376,
+    "flash_with": 81000,
+    "flash_cost": 80624,
+    "ram_cost": 2608
+   }
+  },
+  {
+   "id": "static-local-nots",
+   "line": "with -fno-threadsafe-statics",
+   "nano": {
+    "flash_without": 156,
+    "flash_with": 168,
+    "flash_cost": 12,
+    "ram_cost": 8
+   },
+   "full": {
+    "flash_without": 376,
+    "flash_with": 388,
+    "flash_cost": 12,
+    "ram_cost": 0
+   }
+  },
+  {
+   "id": "new",
+   "line": "new int[n]",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 912,
+    "flash_cost": 780,
+    "ram_cost": 416
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 80984,
+    "flash_cost": 80632,
+    "ram_cost": 2624
+   }
+  },
+  {
+   "id": "new-own",
+   "line": "with your own operator new[] on malloc",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 668,
+    "flash_cost": 536,
+    "ram_cost": 416
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 4200,
+    "flash_cost": 3848,
+    "ram_cost": 1944
+   }
+  },
+  {
+   "id": "vector",
+   "line": "std::vector<int>::push_back(i)",
+   "nano": {
+    "flash_without": 132,
+    "flash_with": 1248,
+    "flash_cost": 1116,
+    "ram_cost": 416
+   },
+   "full": {
+    "flash_without": 352,
+    "flash_with": 82000,
+    "flash_cost": 81648,
+    "ram_cost": 2632
+   }
+  },
+  {
+   "id": "function",
+   "line": "std::function<int()>",
+   "note": "compared with a function pointer",
+   "nano": {
+    "flash_without": 152,
+    "flash_with": 620,
+    "flash_cost": 468,
+    "ram_cost": 416
+   },
+   "full": {
+    "flash_without": 372,
+    "flash_with": 81120,
+    "flash_cost": 80748,
+    "ram_cost": 2616
+   }
+  },
+  {
+   "id": "throw",
+   "line": "throw 1; and catch (int)",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 10100,
+    "flash_cost": 9960,
+    "ram_cost": 456
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 80996,
+    "flash_cost": 80636,
+    "ram_cost": 2608
+   }
+  },
+  {
+   "id": "throw-handler",
+   "line": "with an empty __verbose_terminate_handler",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 10100,
+    "flash_cost": 9960,
+    "ram_cost": 456
+   },
+   "full": {
+    "flash_without": 360,
+    "flash_with": 15976,
+    "flash_cost": 15616,
+    "ram_cost": 1992
+   }
+  },
+  {
+   "id": "throw-mixed",
+   "line": "with --specs=nano.specs and -l:libstdc++.a",
+   "note": "the small C library and the default C++ library",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 50488,
+    "flash_cost": 50348,
+    "ram_cost": 480
+   }
+  },
+  {
+   "id": "throw-mixed-handler",
+   "line": "the same, with an empty __verbose_terminate_handler",
+   "note": "the small C library and the default C++ library",
+   "nano": {
+    "flash_without": 140,
+    "flash_with": 11360,
+    "flash_cost": 11220,
+    "ram_cost": 456
+   }
+  }
+ ]
+}

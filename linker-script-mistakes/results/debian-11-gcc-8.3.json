@@ -1,0 +1,258 @@
+{
+ "compiler": "arm-none-eabi-gcc (15:8-2019-q3-1+b1) 8.3.1 20190703 (release) [gcc-8-branch revision 273027]",
+ "linker": "GNU ld (2.35.2-2+14+b2) 2.35.2",
+ "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+ "board": "mps2-an386 (Cortex-M4F)",
+ "results": [
+  {
+   "id": "data-not-stored",
+   "mistake": "The starting values are not stored in Flash.",
+   "linker": [],
+   "prints": "speed = -1515870811",
+   "flash": 364,
+   "outside_flash": 4,
+   "fixed": {
+    "prints": "speed = 1234",
+    "flash": 368
+   }
+  },
+  {
+   "id": "data-names",
+   "mistake": ".data.* is missing.",
+   "linker": [],
+   "prints": "speed = -1515870811",
+   "flash": 368,
+   "fixed": {
+    "prints": "speed = 1234",
+    "flash": 368
+   }
+  },
+  {
+   "id": "data-names-printf",
+   "mistake": ".data.* is missing, and the program only calls printf.",
+   "linker": [],
+   "prints": "hello",
+   "flash": 3616,
+   "fixed": {
+    "prints": "hello",
+    "flash": 3616
+   }
+  },
+  {
+   "id": "bss-names",
+   "mistake": ".bss.* is missing.",
+   "linker": [],
+   "prints": "counter = -1515870811",
+   "flash": 364,
+   "fixed": {
+    "prints": "counter = 0",
+    "flash": 364
+   }
+  },
+  {
+   "id": "after-end",
+   "mistake": "A section is listed after _edata.",
+   "linker": [],
+   "prints": "speed = -1515870811",
+   "flash": 368,
+   "fixed": {
+    "prints": "speed = 1234",
+    "flash": 368
+   }
+  },
+  {
+   "id": "copy-source",
+   "mistake": "_sidata = . stands too early.",
+   "linker": [],
+   "prints": "motor speed = 1969317386",
+   "flash": 384,
+   "fixed": {
+    "prints": "motor speed = 1234",
+    "flash": 384
+   }
+  },
+  {
+   "id": "never-matches",
+   "mistake": "A general line has already taken the function.",
+   "linker": [],
+   "prints": "filter runs in FLASH",
+   "flash": 384,
+   "fixed": {
+    "prints": "filter runs in CCM",
+    "flash": 384
+   }
+  },
+  {
+   "id": "vectors-not-kept",
+   "mistake": "KEEP is missing around the vector table.",
+   "linker": [],
+   "prints": "does not start",
+   "flash": 224,
+   "fixed": {
+    "prints": "started",
+    "flash": 276
+   }
+  },
+  {
+   "id": "vectors-not-first",
+   "mistake": "The code comes before the vector table.",
+   "linker": [],
+   "prints": "does not start",
+   "flash": 276,
+   "fixed": {
+    "prints": "started",
+    "flash": 276
+   }
+  },
+  {
+   "id": "init-array-not-kept",
+   "mistake": "KEEP is missing around .init_array.",
+   "linker": [],
+   "prints": "the constructor did not run",
+   "flash": 340,
+   "fixed": {
+    "prints": "the constructor ran",
+    "flash": 356
+   }
+  },
+  {
+   "id": "stack-outside",
+   "mistake": "_estack is a number from another chip.",
+   "linker": [],
+   "prints": "started fault",
+   "flash": 276,
+   "fixed": {
+    "prints": "started",
+    "flash": 276
+   }
+  },
+  {
+   "id": "stack-not-aligned",
+   "mistake": "_estack is the last byte of RAM and not the address behind it.",
+   "linker": [],
+   "prints": "voltage = 0.00",
+   "flash": 19936,
+   "fixed": {
+    "prints": "voltage = 3.25",
+    "flash": 19936
+   }
+  },
+  {
+   "id": "stack-below-end",
+   "mistake": "_estack is a fixed number, and RAM has grown from 64 KB to 128 KB.",
+   "linker": [],
+   "prints": "log_buffer was overwritten",
+   "flash": 400,
+   "fixed": {
+    "prints": "log_buffer is intact",
+    "flash": 400
+   }
+  },
+  {
+   "id": "stack-through-section",
+   "mistake": "A section at a fixed address lies just below _estack.",
+   "linker": [],
+   "prints": "boot_flag was overwritten",
+   "flash": 420,
+   "fixed": {
+    "prints": "boot_flag is intact",
+    "flash": 420
+   }
+  },
+  {
+   "id": "regions-overlap",
+   "mistake": "A second region was added at the end of RAM, and RAM was not made shorter.",
+   "linker": [],
+   "prints": "shared was overwritten",
+   "flash": 412,
+   "fixed": {
+    "prints": "shared is intact",
+    "flash": 412
+   }
+  },
+  {
+   "id": "heap-over-section",
+   "mistake": "A section was added at the end of the script, behind the heap.",
+   "linker": [],
+   "prints": "saved = -1",
+   "flash": 1024,
+   "fixed": {
+    "prints": "saved = 1234",
+    "flash": 1024
+   }
+  },
+  {
+   "id": "ram-section-stored",
+   "mistake": "A buffer without (NOLOAD) behind .data takes Flash.",
+   "linker": [],
+   "prints": "started",
+   "flash": 16672,
+   "fixed": {
+    "prints": "started",
+    "flash": 288
+   }
+  },
+  {
+   "id": "ram-section-outside",
+   "mistake": "A buffer without (NOLOAD) in another RAM is stored at its RAM address.",
+   "linker": [],
+   "prints": "started",
+   "flash": 288,
+   "outside_flash": 8192,
+   "fixed": {
+    "prints": "started",
+    "flash": 288
+   }
+  },
+  {
+   "id": "copy-yourself",
+   "mistake": "The startup code copies .data and not the section in the second RAM.",
+   "linker": [],
+   "prints": "gain = -1515870811",
+   "flash": 364,
+   "fixed": {
+    "prints": "gain = 7",
+    "flash": 404
+   }
+  },
+  {
+   "id": "data-not-counted",
+   "mistake": ".data : AT(address) is not counted in FLASH.",
+   "linker": [],
+   "prints": "started",
+   "flash": 266564,
+   "fixed": {
+    "linker": [
+     "ld: firmware.elf section `.data' will not fit in region `FLASH'",
+     "ld: region `FLASH' overflowed by 4420 bytes"
+    ]
+   }
+  },
+  {
+   "id": "no-room-for-stack",
+   "mistake": "Nothing reserves room for the stack.",
+   "linker": [],
+   "prints": "log_buffer was overwritten",
+   "flash": 404,
+   "fixed": {
+    "linker": [
+     "ld: firmware.elf section `._user_heap_stack' will not fit in region `RAM'",
+     "ld: region `RAM' overflowed by 1520 bytes"
+    ]
+   }
+  },
+  {
+   "id": "region-not-declared",
+   "mistake": "A region is misspelled.",
+   "linker": [
+    "ld: script.ld:76: warning: memory region `CCRAM' not declared"
+   ],
+   "prints": "state is not in CCM",
+   "flash": 336,
+   "fixed": {
+    "prints": "state is in CCM",
+    "flash": 336
+   }
+  }
+ ]
+}

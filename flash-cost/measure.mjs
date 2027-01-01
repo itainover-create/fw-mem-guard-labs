@@ -1,17 +1,20 @@
 // Usage: node measure.mjs [--json results.json]
 // ARM_GCC is the tool prefix, for example C:/arm-gnu/bin/arm-none-eabi- (default: arm-none-eabi- from PATH).
 // LDFLAGS adds linker options for every case.
+// TARGET replaces the processor and optimization options, for example "-mcpu=cortex-m0plus -mthumb -Os".
+// ONLY measures some of the cases, for example ONLY=printf-int,rand.
 import {execFile} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import cases from './cases.mjs';
+import all from './cases.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), prefix = process.env.ARM_GCC || 'arm-none-eabi-';
 const out = mkdtempSync(path.join(tmpdir(), 'flash-cost-')), extra = (process.env.LDFLAGS || '').split(' ').filter(Boolean);
-const target = ['-mcpu=cortex-m4', '-mthumb', '-mfpu=fpv4-sp-d16', '-mfloat-abi=hard', '-Os', '-ffunction-sections', '-fdata-sections'];
+const target = [...(process.env.TARGET || '-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Os').split(' '), '-ffunction-sections', '-fdata-sections'];
 const run = (tool, args, cwd) => new Promise((resolve, reject) => execFile(prefix + tool, args, {cwd, maxBuffer: 1 << 26}, (error, stdout, stderr) => error ? reject(new Error(stderr || error.message)) : resolve(stdout + stderr)));
+const cases = process.env.ONLY ? all.filter(c => process.env.ONLY.split(',').includes(c.id)) : all;
 let busy = 0; const waiting = [];
 const limited = async job => { if (busy >= 8) await new Promise(r => waiting.push(r)); busy++; try { return await job(); } finally { busy--; waiting.shift()?.(); } };
 

@@ -1,0 +1,134 @@
+{
+ "compiler": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+ "linker": "GNU ld (2.40-2+18+b1) 2.40",
+ "needs": {
+  "nothing": {
+   "nano": "-",
+   "full": "-"
+  },
+  "printf": {
+   "nano": "_close _fstat _isatty _lseek _read _sbrk _write",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "puts": {
+   "nano": "_close _fstat _isatty _lseek _read _sbrk _write",
+   "full": "_close _fstat _isatty _lseek _read _sbrk _write"
+  },
+  "snprintf %d": {
+   "nano": "_sbrk",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "snprintf %f": {
+   "nano": "_sbrk",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "sscanf": {
+   "nano": "_close _lseek _read _sbrk _write",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "malloc": {
+   "nano": "_sbrk",
+   "full": "_sbrk"
+  },
+  "rand": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "-"
+  },
+  "assert": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "abort": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "exit": {
+   "nano": "_exit",
+   "full": "_exit"
+  },
+  "atexit": {
+   "nano": "-",
+   "full": "-"
+  },
+  "time": {
+   "nano": "_gettimeofday",
+   "full": "_gettimeofday"
+  },
+  "clock": {
+   "nano": "_times",
+   "full": "_times"
+  },
+  "strtod": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  },
+  "strdup": {
+   "nano": "_sbrk",
+   "full": "_sbrk"
+  },
+  "strtok": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "-"
+  },
+  "localtime": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "_close _lseek _read _sbrk _write"
+  },
+  "fopen": {
+   "nano": "_close _fstat _isatty _lseek _open _read _sbrk _write",
+   "full": "_close _fstat _isatty _lseek _open _read _sbrk _write"
+  },
+  "strerror": {
+   "nano": "-",
+   "full": "-"
+  },
+  "sqrtf, sinf": {
+   "nano": "-",
+   "full": "-"
+  },
+  "exp, pow (double)": {
+   "nano": "-",
+   "full": "-"
+  },
+  "new": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "new, no exceptions": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "static object in a function": {
+   "nano": "-",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "global object with destructor": {
+   "nano": "-",
+   "full": "-"
+  },
+  "throw": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "virtual function = 0": {
+   "nano": "-",
+   "full": "-"
+  },
+  "std::vector": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "std::function": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "std::string": {
+   "nano": "_exit _getpid _kill _sbrk",
+   "full": "_exit _getpid _kill _sbrk"
+  },
+  "std::cout": {
+   "nano": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write",
+   "full": "_close _exit _fstat _getpid _isatty _kill _lseek _read _sbrk _write"
+  }
+ }
+}

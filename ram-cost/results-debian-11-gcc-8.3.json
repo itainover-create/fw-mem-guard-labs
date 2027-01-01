@@ -1,0 +1,327 @@
+{
+ "compiler": "arm-none-eabi-gcc (15:8-2019-q3-1+b1) 8.3.1 20190703 (release) [gcc-8-branch revision 273027]",
+ "linker": "GNU ld (2.35.2-2+14+b2) 2.35.2",
+ "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+ "options": "-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Os -ffunction-sections -fdata-sections",
+ "libraries": {
+  "nano": "--specs=nano.specs",
+  "full": "the default library"
+ },
+ "results": [
+  {
+   "id": "nothing",
+   "line": "nothing",
+   "nano": {
+    "static": 0,
+    "heap": 0,
+    "stack": 0
+   },
+   "full": {
+    "static": 0,
+    "heap": 0,
+    "stack": 0
+   }
+  },
+  {
+   "id": "printf-int",
+   "line": "printf(\"%d\\n\", v)",
+   "nano": {
+    "static": 116,
+    "heap": 1468,
+    "stack": 352,
+    "written": 5
+   },
+   "full": {
+    "static": 1460,
+    "heap": 1512,
+    "stack": 480,
+    "written": 5
+   }
+  },
+  {
+   "id": "printf-open",
+   "line": "printf(\"%d\", v)",
+   "note": "without \\n",
+   "nano": {
+    "static": 116,
+    "heap": 1468,
+    "stack": 352,
+    "written": 0
+   },
+   "full": {
+    "static": 1460,
+    "heap": 1512,
+    "stack": 480,
+    "written": 0
+   }
+  },
+  {
+   "id": "printf-unbuffered",
+   "line": "printf(\"%d\", v)",
+   "note": "without \\n, after setvbuf(stdout, NULL, _IONBF, 0)",
+   "nano": {
+    "static": 116,
+    "heap": 436,
+    "stack": 336,
+    "written": 4
+   },
+   "full": {
+    "static": 1460,
+    "heap": 0,
+    "stack": 1864,
+    "written": 4
+   }
+  },
+  {
+   "id": "printf-float",
+   "line": "printf(\"%.1f\\n\", x)",
+   "nano": {
+    "static": 480,
+    "heap": 1700,
+    "stack": 568,
+    "written": 4
+   },
+   "full": {
+    "static": 1460,
+    "heap": 1512,
+    "stack": 548,
+    "written": 4
+   }
+  },
+  {
+   "id": "puts",
+   "line": "puts(\"text\")",
+   "nano": {
+    "static": 116,
+    "heap": 1468,
+    "stack": 184,
+    "written": 5
+   },
+   "full": {
+    "static": 1096,
+    "heap": 1880,
+    "stack": 256,
+    "written": 5
+   }
+  },
+  {
+   "id": "snprintf-int",
+   "line": "snprintf(t, sizeof t, \"%d\", v)",
+   "nano": {
+    "static": 116,
+    "heap": 0,
+    "stack": 424,
+    "written": 0
+   },
+   "full": {
+    "static": 1460,
+    "heap": 0,
+    "stack": 488,
+    "written": 0
+   }
+  },
+  {
+   "id": "snprintf-float",
+   "line": "snprintf(t, sizeof t, \"%.1f\", x)",
+   "nano": {
+    "static": 480,
+    "heap": 232,
+    "stack": 688,
+    "written": 0
+   },
+   "full": {
+    "static": 1460,
+    "heap": 1496,
+    "stack": 696,
+    "written": 0
+   }
+  },
+  {
+   "id": "sscanf-int",
+   "line": "sscanf(t, \"%d\", &n)",
+   "nano": {
+    "static": 116,
+    "heap": 0,
+    "stack": 952,
+    "written": 0
+   },
+   "full": {
+    "static": 1472,
+    "heap": 0,
+    "stack": 944,
+    "written": 0
+   }
+  },
+  {
+   "id": "strtod",
+   "line": "strtod(t, NULL)",
+   "nano": {
+    "static": 484,
+    "heap": 0,
+    "stack": 200
+   },
+   "full": {
+    "static": 1472,
+    "heap": 0,
+    "stack": 200
+   }
+  },
+  {
+   "id": "strftime",
+   "line": "strftime(t, sizeof t, \"%H:%M\", &d)",
+   "nano": {
+    "static": 624,
+    "heap": 0,
+    "stack": 576
+   },
+   "full": {
+    "static": 1600,
+    "heap": 0,
+    "stack": 560
+   }
+  },
+  {
+   "id": "malloc",
+   "line": "malloc(16)",
+   "nano": {
+    "static": 116,
+    "heap": 24,
+    "stack": 56
+   },
+   "full": {
+    "static": 1096,
+    "heap": 1880,
+    "stack": 80
+   }
+  },
+  {
+   "id": "rand",
+   "line": "rand()",
+   "nano": {
+    "static": 116,
+    "heap": 32,
+    "stack": 64
+   },
+   "full": {
+    "static": 0,
+    "heap": 0,
+    "stack": 12
+   }
+  },
+  {
+   "id": "sinf",
+   "line": "sinf(x)",
+   "nano": {
+    "static": 0,
+    "heap": 0,
+    "stack": 40
+   },
+   "full": {
+    "static": 0,
+    "heap": 0,
+    "stack": 40
+   }
+  },
+  {
+   "id": "sin",
+   "line": "sin(x)",
+   "note": "in double precision",
+   "nano": {
+    "static": 0,
+    "heap": 0,
+    "stack": 144
+   },
+   "full": {
+    "static": 0,
+    "heap": 0,
+    "stack": 144
+   }
+  },
+  {
+   "id": "new",
+   "line": "new int[4]",
+   "nano": {
+    "static": 120,
+    "heap": 24,
+    "stack": 64
+   },
+   "full": {
+    "static": 1136,
+    "heap": 5936,
+    "stack": 60
+   }
+  },
+  {
+   "id": "static-local",
+   "line": "static S s;",
+   "note": "inside a C++ function",
+   "nano": {
+    "static": 8,
+    "heap": 0,
+    "stack": 16
+   },
+   "full": {
+    "static": 1140,
+    "heap": 5928,
+    "stack": 24
+   }
+  },
+  {
+   "id": "string",
+   "line": "std::string s",
+   "note": "with 30 characters",
+   "nano": {
+    "static": 120,
+    "heap": 40,
+    "stack": 88
+   },
+   "full": {
+    "static": 1152,
+    "heap": 5920,
+    "stack": 84
+   }
+  },
+  {
+   "id": "cout",
+   "line": "std::cout << v",
+   "full": {
+    "static": 7448,
+    "heap": 3720,
+    "stack": 504
+   }
+  },
+  {
+   "id": "throw",
+   "line": "throw 1; … catch (int)",
+   "nano": {
+    "static": 152,
+    "ended": "_exit(1)"
+   },
+   "full": {
+    "static": 1132,
+    "heap": 5936,
+    "stack": 784
+   }
+  },
+  {
+   "id": "throw-mixed",
+   "line": "throw 1; … catch (int)",
+   "note": "with -l:libstdc++.a",
+   "nano": {
+    "static": 152,
+    "heap": 2676,
+    "stack": 784
+   }
+  },
+  {
+   "id": "throw-mixed-handler",
+   "line": "throw 1; … catch (int)",
+   "note": "the same, with an empty __verbose_terminate_handler",
+   "nano": {
+    "static": 152,
+    "heap": 2676,
+    "stack": 784
+   }
+  }
+ ]
+}
